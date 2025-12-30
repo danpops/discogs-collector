@@ -1,3 +1,4 @@
+import { Subheading } from '../ui'
 import { ImagesList, ImageItem, ImagePreview } from './styles'
 
 function ReleaseImages ({ images = [], title = 'Images' }) {
@@ -5,7 +6,7 @@ function ReleaseImages ({ images = [], title = 'Images' }) {
 
   return (
     <div>
-      {title ? <h3>{title}</h3> : null}
+      {title ? <Subheading as='h3'>{title}</Subheading> : null}
       <ImagesList>
         {images.map((img, idx) => (
           <ImageItem key={img.resource_url || img.uri || idx}>

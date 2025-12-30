@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import GridPanel from '../GridPanel'
 import DefinitionGrid from '../DefinitionGrid'
 import GridList from '../GridList'
+import { Button, InlineGrid, MetaText, Stack, Subheading } from '../ui'
 import {
   CustomLink,
   Container,
@@ -10,7 +11,6 @@ import {
   PageWrapper,
   Title
 } from '../Layout'
-import { PanelStack, Subheading, InlineGrid, Meta, Button } from './styles'
 
 function HomePageContent ({
   snapshot,
@@ -28,6 +28,50 @@ function HomePageContent ({
   const releaseTotal = releaseListMeta?.total || 0
   const totalPages = Math.max(1, Math.ceil(releaseTotal / releasePageSize))
   const releaseMeta = `Showing page ${releasePage} of ${totalPages}`
+  const summaryItems = [
+    {
+      label: 'Total Albums Owned',
+      value: snapshot.summary?.totalRecordsOwned
+    },
+    {
+      label: 'Average Record Price',
+      value: `$${snapshot.summary?.averageRecordPrice} (CAD)`
+    },
+    {
+      label: 'Median Record Price',
+      value: `$${snapshot.summary?.medianRecordPrice} (CAD)`
+    },
+    {
+      label: 'Estimated Floor Value',
+      value: `$${snapshot.summary?.estimatedFloorValue} (CAD)`
+    }
+  ]
+  const collectionInsightItems = [
+    {
+      label: 'Most Common Artist',
+      value: snapshot.collectionInsights?.mostCommonArtist
+        ? `${snapshot.collectionInsights.mostCommonArtist.artist} (${snapshot.collectionInsights.mostCommonArtist.count})`
+        : null
+    },
+    {
+      label: 'Most Valuable Artist',
+      value: snapshot.collectionInsights?.mostValuableArtist
+        ? `${snapshot.collectionInsights.mostValuableArtist.artist} - $${snapshot.collectionInsights.mostValuableArtist.value} (CAD)`
+        : null
+    },
+    {
+      label: 'Highest Average Price Artist',
+      value: snapshot.collectionInsights?.highestAveragePriceArtist
+        ? `${snapshot.collectionInsights.highestAveragePriceArtist.artist} - $${snapshot.collectionInsights.highestAveragePriceArtist.average} (CAD)`
+        : null
+    },
+    {
+      label: 'Most Common Format',
+      value: snapshot.collectionInsights?.mostCommonFormat
+        ? `${snapshot.collectionInsights.mostCommonFormat.format} (${snapshot.collectionInsights.mostCommonFormat.count})`
+        : null
+    }
+  ]
 
   return (
     <PageShell>
@@ -42,69 +86,24 @@ function HomePageContent ({
             {snapshotStatus === 'failed' && <p>Error: {snapshotError}</p>}
 
             {snapshot && (
-              <PanelStack>
-                <Meta>Date: {snapshot.date}</Meta>
+              <Stack>
+                <MetaText as='p'>Date: {snapshot.date}</MetaText>
 
                 <InlineGrid>
                   <Subheading>Summary</Subheading>
-                  <DefinitionGrid
-                    items={[
-                      {
-                        label: 'Total Albums Owned',
-                        value: snapshot.summary?.totalRecordsOwned
-                      },
-                      {
-                        label: 'Average Record Price',
-                        value: `$${snapshot.summary?.averageRecordPrice} (CAD)`
-                      },
-                      {
-                        label: 'Median Record Price',
-                        value: `$${snapshot.summary?.medianRecordPrice} (CAD)`
-                      },
-                      {
-                        label: 'Estimated Floor Value',
-                        value: `$${snapshot.summary?.estimatedFloorValue} (CAD)`
-                      }
-                    ]}
-                  />
+                  <DefinitionGrid items={summaryItems} />
                 </InlineGrid>
-                <InlineGrid>
+                <InlineGrid $gap='0.75rem'>
                   <Subheading>Collection Insights</Subheading>
-                  <DefinitionGrid
-                    items={[
-                      {
-                        label: 'Most Common Artist',
-                        value: snapshot.collectionInsights?.mostCommonArtist
-                          ? `${snapshot.collectionInsights.mostCommonArtist.artist} (${snapshot.collectionInsights.mostCommonArtist.count})`
-                          : null
-                      },
-                      {
-                        label: 'Most Valuable Artist',
-                        value: snapshot.collectionInsights?.mostValuableArtist
-                          ? `${snapshot.collectionInsights.mostValuableArtist.artist} - $${snapshot.collectionInsights.mostValuableArtist.value} (CAD)`
-                          : null
-                      },
-                      {
-                        label: 'Highest Average Price Artist',
-                        value: snapshot.collectionInsights
-                          ?.highestAveragePriceArtist
-                          ? `${snapshot.collectionInsights.highestAveragePriceArtist.artist} - $${snapshot.collectionInsights.highestAveragePriceArtist.average} (CAD)`
-                          : null
-                      },
-                      {
-                        label: 'Most Common Format',
-                        value: snapshot.collectionInsights?.mostCommonFormat
-                          ? `${snapshot.collectionInsights.mostCommonFormat.format} (${snapshot.collectionInsights.mostCommonFormat.count})`
-                          : null
-                      }
-                    ]}
-                  />
+                  <DefinitionGrid items={collectionInsightItems} />
                 </InlineGrid>
-                <InlineGrid>
+                <InlineGrid $gap='0.75rem'>
                   <Subheading>Top Valuable</Subheading>
                   {snapshot.topValuable?.totalValue
                     ? (
-                      <Meta>Total Value: {snapshot.topValuable.totalValue}</Meta>
+                      <MetaText as='p'>
+                        Total Value: {snapshot.topValuable.totalValue}
+                      </MetaText>
                       )
                     : null}
                   <GridList
@@ -116,14 +115,14 @@ function HomePageContent ({
                         <Link to={`/releases/${item.releaseId}`}>
                           #{item.rank} {item.artist} - {item.title}
                         </Link>{' '}
-                        ({item.year}) - {item.format?.name} - Value:{' '}
-                        ${item.value} (CAD) | Have: {item.have} | Want:{' '}
+                        ({item.year}) - {item.format?.name} - Value: $
+                        {item.value} (CAD) | Have: {item.have} | Want:{' '}
                         {item.want}
                       </>
                     )}
                   />
                 </InlineGrid>
-              </PanelStack>
+              </Stack>
             )}
           </GridPanel>
 

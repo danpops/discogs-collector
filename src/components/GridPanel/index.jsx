@@ -1,25 +1,38 @@
 import PropTypes from 'prop-types'
-import { Panel, Header, Title, Meta, Content } from './styles'
+import {
+  Panel,
+  PanelContent,
+  PanelHeader,
+  PanelMeta,
+  PanelTitle
+} from '../ui'
 
 function GridPanel ({ title, meta, children }) {
+  const hasHeader = title || meta
+
   return (
-    <Panel>
-      <Header>
-        <Title>{title}</Title>
-        {meta ? <Meta>{meta}</Meta> : null}
-      </Header>
-      <Content>{children}</Content>
+    <Panel $hasHeader={hasHeader}>
+      {hasHeader
+        ? (
+          <PanelHeader>
+            {title ? <PanelTitle>{title}</PanelTitle> : null}
+            {meta ? <PanelMeta>{meta}</PanelMeta> : null}
+          </PanelHeader>
+          )
+        : null}
+      <PanelContent>{children}</PanelContent>
     </Panel>
   )
 }
 
 GridPanel.propTypes = {
-  title: PropTypes.string.isRequired,
+  title: PropTypes.string,
   meta: PropTypes.string,
   children: PropTypes.node
 }
 
 GridPanel.defaultProps = {
+  title: null,
   meta: null,
   children: null
 }

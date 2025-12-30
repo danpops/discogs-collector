@@ -4,13 +4,11 @@ import GridPanel from '../GridPanel'
 import DefinitionGrid from '../DefinitionGrid'
 import GridList from '../GridList'
 import {
-  Container,
-  AlbumArt,
-  RawPayload,
-  InfoGrid,
   InlineGrid,
+  Stack,
   Subheading
-} from './styles'
+} from '../ui'
+import { AlbumArt, InfoGrid, RawPayload } from './styles'
 
 function ReleaseDetail ({ detail }) {
   if (!detail) return null
@@ -27,7 +25,7 @@ function ReleaseDetail ({ detail }) {
 
   return (
     <GridPanel>
-      <Container>
+      <Stack $gap='1rem'>
         <InfoGrid>
           {firstImage
             ? (
@@ -60,7 +58,7 @@ function ReleaseDetail ({ detail }) {
           ]}
         />
 
-        <InlineGrid>
+        <InlineGrid $gap='0.75rem'>
           <DefinitionGrid
             items={[
               {
@@ -195,7 +193,7 @@ function ReleaseDetail ({ detail }) {
           : null}
 
         {/* <RawPayload>{JSON.stringify(discogs, null, 2)}</RawPayload> */}
-      </Container>
+      </Stack>
     </GridPanel>
   )
 }

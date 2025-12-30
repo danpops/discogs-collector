@@ -1,7 +1,28 @@
 import { useMemo } from 'react'
+import styled from 'styled-components'
 import GridPanel from '../GridPanel'
 import DefinitionGrid from '../DefinitionGrid'
 import GridList from '../GridList'
+import {
+  Badge,
+  Button,
+  CheckboxLabel,
+  Field,
+  FormGrid,
+  Label,
+  MetaText,
+  ProgressBar,
+  Stack,
+  StatusText,
+  Subheading,
+  Table,
+  TableCell,
+  TableHeadCell,
+  TableHeaderRow,
+  TableRow,
+  TableWrapper,
+  TextInput
+} from '../ui'
 import {
   CustomLink,
   Container,
@@ -10,29 +31,26 @@ import {
   PageWrapper,
   Title
 } from '../Layout'
-import {
-  Form,
-  Field,
-  Label,
-  Input,
-  CheckboxLabel,
-  Button,
-  StatusText,
-  ProgressTrack,
-  ProgressFill,
-  InlineStack,
-  SectionHeader,
-  LogPanelContent,
-  LogTableWrapper,
-  LogTable,
-  LogHeadCell,
-  LogRow,
-  LogCell,
-  MetaText,
-  Badge,
-  ActionsRow,
-  Divider
-} from './styles'
+import colors from '../../lib/colors'
+
+const ActionsRow = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, max-content));
+  gap: 0.5rem;
+  align-items: center;
+`
+
+const Divider = styled.hr`
+  border: 0;
+  border-top: 0.0625rem solid ${colors.tableBorder};
+  margin: 0.5rem 0;
+`
+
+const LogPanelContent = styled.div`
+  display: grid;
+  grid-template-rows: 1fr;
+  min-height: 0;
+`
 
 function RefreshStartPanel ({
   day,
@@ -47,10 +65,10 @@ function RefreshStartPanel ({
 }) {
   return (
     <GridPanel title='Start a refresh' meta='POST /api/discogs/refresh'>
-      <Form onSubmit={onSubmit}>
+      <FormGrid onSubmit={onSubmit}>
         <Field>
           <Label htmlFor='refresh-day'>Snapshot day (YYYY-MM-DD, optional)</Label>
-          <Input
+          <TextInput
             id='refresh-day'
             type='date'
             value={day}
@@ -81,7 +99,7 @@ function RefreshStartPanel ({
               : 'Starts a background job and begins polling its status.'}
           </StatusText>
         </ActionsRow>
-      </Form>
+      </FormGrid>
 
       {startError ? <StatusText>Error: {startError}</StatusText> : null}
       {lastMessage ? <StatusText>Response: {lastMessage}</StatusText> : null}
@@ -112,7 +130,7 @@ function RecentJobsPanel ({ recentJobs, overviewStatus, overviewError }) {
             items={recentJobs.slice(0, 2)}
             getKey={job => job.id}
             renderItem={job => (
-              <InlineStack>
+              <Stack $gap='0.35rem'>
                 <ActionsRow>
                   <Badge $status={job.status}>{job.status}</Badge>
                   <MetaText>ID: {job.id}</MetaText>
@@ -146,20 +164,20 @@ function RecentJobsPanel ({ recentJobs, overviewStatus, overviewError }) {
                       )
                     : null}
                 </ActionsRow>
-                <MetaText>
+                <MetaText as='p'>
                   Created: {job.createdAt || '—'} | Started: {job.startedAt || '—'}{' '}
                   | Completed: {job.completedAt || '—'}
                 </MetaText>
                 {job.summary
                   ? (
-                    <MetaText>
+                    <MetaText as='p'>
                       Summary — total: {job.summary.total} | updated:{' '}
                       {job.summary.updated} | skipped: {job.summary.skipped} |
                       errors: {job.summary.errors}
                     </MetaText>
                     )
                   : null}
-              </InlineStack>
+              </Stack>
             )}
           />
           )
@@ -189,7 +207,7 @@ function ActiveJobPanel ({
 
       {activeJob
         ? (
-          <InlineStack>
+          <Stack $gap='0.5rem'>
             <ActionsRow>
               <Badge $status={activeStatus}>{activeStatus}</Badge>
               <MetaText>Created: {activeJob.createdAt || '—'}</MetaText>
@@ -227,13 +245,11 @@ function ActiveJobPanel ({
 
             {computedPercent !== null
               ? (
-                <InlineStack>
-                  <SectionHeader>Progress</SectionHeader>
-                  <ProgressTrack>
-                    <ProgressFill $percent={computedPercent} />
-                  </ProgressTrack>
+                <Stack $gap='0.35rem'>
+                  <Subheading>Progress</Subheading>
+                  <ProgressBar percent={computedPercent} />
                   <MetaText>Percent: {computedPercent}%</MetaText>
-                </InlineStack>
+                </Stack>
                 )
               : null}
 
@@ -241,7 +257,7 @@ function ActiveJobPanel ({
               ? (
                 <>
                   <Divider />
-                  <SectionHeader>Summary</SectionHeader>
+                  <Subheading>Summary</Subheading>
                   <DefinitionGrid items={summaryItems} />
                 </>
                 )
@@ -255,7 +271,7 @@ function ActiveJobPanel ({
                 </StatusText>
                 )
               : null}
-          </InlineStack>
+          </Stack>
           )
         : (
           <StatusText>No active refresh. Start a job to see progress here.</StatusText>
@@ -276,10 +292,10 @@ function JobLogPanel ({ activeJobId, activeJob, logEntries }) {
     const message = `${release}${statusLower ? ` ${statusLower}` : ''}${entry.error ? ` – ${entry.error}` : ''}`
 
     return (
-      <LogRow key={`${entry.timestamp || 'log'}-${entry.releaseId || index}`}>
-        <LogCell>{entry.timestamp || '—'}</LogCell>
-        <LogCell>{idx}</LogCell>
-        <LogCell>
+      <TableRow key={`${entry.timestamp || 'log'}-${entry.releaseId || index}`}>
+        <TableCell>{entry.timestamp || '—'}</TableCell>
+        <TableCell>{idx}</TableCell>
+        <TableCell>
           {entry.status
             ? (
               <Badge $status={entry.status}>{statusText}</Badge>
@@ -287,9 +303,9 @@ function JobLogPanel ({ activeJobId, activeJob, logEntries }) {
             : (
                 '—'
               )}
-        </LogCell>
-        <LogCell>{message}</LogCell>
-      </LogRow>
+        </TableCell>
+        <TableCell>{message}</TableCell>
+      </TableRow>
     )
   }
 
@@ -305,19 +321,19 @@ function JobLogPanel ({ activeJobId, activeJob, logEntries }) {
           ? (
               logEntries.length
                 ? (
-                  <LogTableWrapper>
-                    <LogTable>
+                  <TableWrapper>
+                    <Table>
                       <thead>
-                        <tr>
-                          <LogHeadCell>Time</LogHeadCell>
-                          <LogHeadCell>Index</LogHeadCell>
-                          <LogHeadCell>Status</LogHeadCell>
-                          <LogHeadCell>Detail</LogHeadCell>
-                        </tr>
+                        <TableHeaderRow>
+                          <TableHeadCell $sticky>Time</TableHeadCell>
+                          <TableHeadCell $sticky>Index</TableHeadCell>
+                          <TableHeadCell $sticky>Status</TableHeadCell>
+                          <TableHeadCell $sticky>Detail</TableHeadCell>
+                        </TableHeaderRow>
                       </thead>
                       <tbody>{logEntries.map((entry, index) => renderLogRow(entry, index))}</tbody>
-                    </LogTable>
-                  </LogTableWrapper>
+                    </Table>
+                  </TableWrapper>
                   )
                 : (
                   <StatusText>No log entries yet.</StatusText>

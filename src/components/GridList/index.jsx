@@ -1,18 +1,14 @@
 import PropTypes from 'prop-types'
-import { List, ListItem } from './styles'
+import { ItemList } from '../ui'
 
 function GridList ({ items, ordered, renderItem, getKey }) {
-  const ListElement = ordered ? 'ol' : 'ul'
-  const keyGetter = getKey || ((item, index) => item?.id || index)
-
   return (
-    <List as={ListElement}>
-      {items.map((item, index) => (
-        <ListItem as='li' key={keyGetter(item, index)}>
-          {renderItem(item, index)}
-        </ListItem>
-      ))}
-    </List>
+    <ItemList
+      items={items}
+      ordered={ordered}
+      renderItem={renderItem}
+      getKey={getKey}
+    />
   )
 }
 

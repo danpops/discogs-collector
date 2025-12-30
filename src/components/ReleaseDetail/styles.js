@@ -1,11 +1,5 @@
 import styled from 'styled-components'
 import colors from '../../lib/colors'
-import { fontSizes } from '../../lib/fonts'
-
-export const Container = styled.div`
-  display: grid;
-  gap: 1rem;
-`
 
 export const AlbumArt = styled.img`
   width: 100%;
@@ -35,14 +29,4 @@ export const InfoGrid = styled.div`
   @media (max-width: 48rem) {
     grid-template-columns: 1fr;
   }
-`
-
-export const InlineGrid = styled.div`
-  display: grid;
-  gap: 0.5rem;
-`
-
-export const Subheading = styled.h4`
-  margin: 0;
-  font-size: ${fontSizes.md};
 `

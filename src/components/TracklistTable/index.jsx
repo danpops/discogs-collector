@@ -1,31 +1,41 @@
-import { Table, TableHeadCell, TableHeader, TableRow } from './styles'
+import {
+  Subheading,
+  Table,
+  TableCell,
+  TableHeadCell,
+  TableHeaderRow,
+  TableRow,
+  TableWrapper
+} from '../ui'
 
 function TracklistTable ({ tracklist = [], title = 'Tracklist' }) {
   if (!tracklist.length) return null
 
   return (
     <div>
-      {title ? <h3>{title}</h3> : null}
-      <Table>
-        <thead>
-          <TableHeader>
-            <TableHeadCell>Pos</TableHeadCell>
-            <TableHeadCell>Title</TableHeadCell>
-            <TableHeadCell>Duration</TableHeadCell>
-          </TableHeader>
-        </thead>
-        <tbody>
-          {tracklist.map((track, index) => (
-            <TableRow
-              key={`${track.position || index}-${track.title || index}`}
-            >
-              <td>{track.position}</td>
-              <td>{track.title}</td>
-              <td>{track.duration}</td>
-            </TableRow>
-          ))}
-        </tbody>
-      </Table>
+      {title ? <Subheading as='h3'>{title}</Subheading> : null}
+      <TableWrapper>
+        <Table>
+          <thead>
+            <TableHeaderRow>
+              <TableHeadCell>Pos</TableHeadCell>
+              <TableHeadCell>Title</TableHeadCell>
+              <TableHeadCell>Duration</TableHeadCell>
+            </TableHeaderRow>
+          </thead>
+          <tbody>
+            {tracklist.map((track, index) => (
+              <TableRow
+                key={`${track.position || index}-${track.title || index}`}
+              >
+                <TableCell>{track.position}</TableCell>
+                <TableCell>{track.title}</TableCell>
+                <TableCell>{track.duration}</TableCell>
+              </TableRow>
+            ))}
+          </tbody>
+        </Table>
+      </TableWrapper>
     </div>
   )
 }
