@@ -11,26 +11,26 @@ const statusColors = {
 }
 
 export const PageShell = styled.div`
+  height: 100vh;
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: 1fr;
   overflow: hidden;
-  height: 100%;
-  min-height: 0;
 `
 export const PageWrapper = styled.div`
   display: grid;
-  grid-auto-rows: 1fr;
-  align-self: flex-start;
-  height: 100%;
+  grid-template-rows: auto 1fr;
+  gap: 1rem;
+  padding: 1rem;
   min-height: 0;
   overflow: hidden;
 `
 export const Container = styled.div`
   display: grid;
-  grid-template-rows: repeat(4, auto);
+  grid-template-rows: repeat(4, minmax(0, auto));
   grid-template-columns: 1fr;
-  row-gap: 1rem;
-  align-items: flex-start;
+  gap: 1rem;
+  height: 100%;
+  min-height: 0;
 `
 export const HeaderRow = styled.div`
   display: grid;
@@ -130,24 +130,22 @@ export const SectionHeader = styled.h3`
 
 export const LogPanelContent = styled.div`
   display: grid;
-  grid-template-rows: minmax(0, 1fr);
-  align-content: stretch;
-  height: 100%;
+  grid-template-rows: 1fr;
   min-height: 0;
 `
 
 export const LogTableWrapper = styled.div`
-  height: 100%;
-  min-height: 0;
-  overflow: scroll;
   border: 0.0625rem solid ${colors.tableBorder};
   border-radius: 0.25rem;
+  min-height: 0;
+  overflow-y: auto;
 `
 
 export const LogTable = styled.table`
   width: 100%;
   border-collapse: collapse;
   font-size: ${fontSizes.sm};
+  overflow: auto;
 `
 
 export const LogHeadCell = styled.th`

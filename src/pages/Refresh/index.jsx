@@ -252,7 +252,7 @@ function RefreshPage () {
 
             {recentJobs.length ? (
               <GridList
-                items={recentJobs}
+                items={recentJobs.slice(0, 2)}
                 getKey={job => job.id}
                 renderItem={job => (
                   <InlineStack>
