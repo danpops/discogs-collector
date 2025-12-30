@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types'
-import { Panel, Header, Title, Meta } from './styles'
+import { Panel, Header, Title, Meta, Content } from './styles'
 
 function GridPanel ({ title, meta, children }) {
   return (
@@ -8,7 +8,7 @@ function GridPanel ({ title, meta, children }) {
         <Title>{title}</Title>
         {meta ? <Meta>{meta}</Meta> : null}
       </Header>
-      {children}
+      <Content>{children}</Content>
     </Panel>
   )
 }

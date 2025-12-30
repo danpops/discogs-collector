@@ -7,7 +7,11 @@ export const colors = {
   altRowBg: '#FAFAFA',
   codeBg: '#F7F7F7',
   textMuted: '#555555',
-  link: '#1D4ED8'
+  link: '#1D4ED8',
+  statusCompletedBg: '#E6F4EA',
+  statusFailedBg: '#FDECEC',
+  statusRunningBg: '#E8F0FE',
+  statusPendingBg: '#F8F8F8'
 }
 
 export default colors
