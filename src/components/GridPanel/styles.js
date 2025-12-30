@@ -10,8 +10,6 @@ export const Panel = styled.section`
   padding: 0.75rem;
   border-radius: 0.25rem;
   background: ${colors.panelBg};
-  height: 100%;
-  min-height: 0;
   overflow: hidden;
 `
 
@@ -35,10 +33,8 @@ export const Meta = styled.span`
 
 export const Content = styled.div`
   display: grid;
-  grid-auto-rows: min-content;
+  grid-auto-rows: minmax(0, 1fr);
   align-content: start;
   gap: 0.75rem;
-  height: 100%;
-  min-height: 0;
-  overflow: scroll;
+  overflow: hidden;
 `

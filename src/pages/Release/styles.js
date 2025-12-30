@@ -18,6 +18,8 @@ export const Container = styled.div`
   padding: 1rem;
   display: grid;
   gap: 0.75rem;
+  align-content: flex-start;
+  overflow: auto;
 `
 
 export const BackLink = styled(Link)`

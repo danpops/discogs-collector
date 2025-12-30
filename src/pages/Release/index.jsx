@@ -31,15 +31,15 @@ function ReleasePage () {
 
   return (
     <PageShell>
-      <ScrollArea>
-        <Container>
+      <Container>
+        <ScrollArea>
           <BackLink to='/'>Back</BackLink>
           <h1>Release {releaseId}</h1>
           {status === 'loading' && <p>Loading release...</p>}
           {status === 'failed' && <p>Error: {error}</p>}
           {detail && <ReleaseDetail detail={detail} />}
-        </Container>
-      </ScrollArea>
+        </ScrollArea>
+      </Container>
     </PageShell>
   )
 }

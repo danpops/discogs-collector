@@ -15,18 +15,23 @@ export const PageShell = styled.div`
   grid-template-rows: auto 1fr;
   overflow: hidden;
   height: 100%;
+  min-height: 0;
 `
-export const Container = styled.div`
+export const PageWrapper = styled.div`
   display: grid;
-  grid-template-rows: repeat(4, minmax(0, auto));
-  grid-template-columns: 1fr;
-  row-gap: 1rem;
-  align-content: flex-start;
+  grid-auto-rows: 1fr;
+  align-self: flex-start;
   height: 100%;
   min-height: 0;
   overflow: hidden;
 `
-
+export const Container = styled.div`
+  display: grid;
+  grid-template-rows: repeat(4, auto);
+  grid-template-columns: 1fr;
+  row-gap: 1rem;
+  align-items: flex-start;
+`
 export const HeaderRow = styled.div`
   display: grid;
   grid-template-columns: 1fr auto;
@@ -123,27 +128,46 @@ export const SectionHeader = styled.h3`
   font-size: ${fontSizes.md};
 `
 
-export const LogList = styled.div`
+export const LogPanelContent = styled.div`
   display: grid;
-  grid-auto-flow: row;
-  grid-auto-rows: auto;
-  gap: 0.25rem;
+  grid-template-rows: minmax(0, 1fr);
+  align-content: stretch;
   height: 100%;
   min-height: 0;
-  overflow-y: scroll;
 `
 
-export const LogItem = styled.div`
-  display: grid;
-  grid-template-rows: repeat(2, minmax(0, auto));
+export const LogTableWrapper = styled.div`
+  height: 100%;
+  min-height: 0;
+  overflow: scroll;
+  border: 0.0625rem solid ${colors.tableBorder};
+  border-radius: 0.25rem;
 `
 
-export const LogMeta = styled.div`
-  color: ${colors.textMuted};
+export const LogTable = styled.table`
+  width: 100%;
+  border-collapse: collapse;
   font-size: ${fontSizes.sm};
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8rem, max-content));
-  gap: 0.5rem;
+`
+
+export const LogHeadCell = styled.th`
+  position: sticky;
+  top: 0;
+  background: ${colors.panelBg};
+  color: ${colors.textMuted};
+  text-align: left;
+  padding: 0.35rem 0.5rem;
+  border-bottom: 0.0625rem solid ${colors.tableBorder};
+`
+
+export const LogRow = styled.tr`
+  border-bottom: 0.0625rem solid ${colors.tableBorder};
+`
+
+export const LogCell = styled.td`
+  padding: 0.35rem 0.5rem;
+  vertical-align: top;
+  color: ${colors.text};
 `
 
 export const MetaText = styled.span`
