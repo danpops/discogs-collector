@@ -14,16 +14,18 @@ import {
   selectReleaseListStatus,
   selectReleaseListError
 } from '../../store/releasesSlice'
+import GridPanel from '../../components/GridPanel'
+import DefinitionGrid from '../../components/DefinitionGrid'
+import GridList from '../../components/GridList'
 import {
   Container,
-  Section,
-  SectionTitle,
-  List,
-  ListItem,
-  Button,
-  Meta,
   PageShell,
-  ScrollArea
+  ScrollArea,
+  PanelStack,
+  Subheading,
+  InlineGrid,
+  Meta,
+  Button
 } from './styles'
 
 function HomePage () {
@@ -42,92 +44,132 @@ function HomePage () {
     dispatch(fetchReleases({ page: 1 }))
   }, [dispatch])
 
+  const releasePage = releaseListMeta.page || 1
+  const releasePageSize = releaseListMeta.pageSize || 1
+  const releaseTotal = releaseListMeta.total || 0
+  const totalPages = Math.max(1, Math.ceil(releaseTotal / releasePageSize))
+  const releaseMeta = `Showing page ${releasePage} of ${totalPages}`
+
   return (
     <PageShell>
       <ScrollArea>
         <Container>
-          <Section>
-            <SectionTitle>{snapshot?.title || 'Discogs Collection Snapshot'}</SectionTitle>
-
+          <GridPanel title={snapshot?.title || 'Discogs Collection Snapshot'}>
             {snapshotStatus === 'loading' && <p>Loading snapshot...</p>}
             {snapshotStatus === 'failed' && <p>Error: {snapshotError}</p>}
 
             {snapshot && (
-              <div>
-                <p>Date: {snapshot.date}</p>
+              <PanelStack>
+                <Meta>Date: {snapshot.date}</Meta>
 
-                <div>
-                  <h2>Summary</h2>
-                  <List>
-                    <ListItem>Total Records Owned: {snapshot.summary?.totalRecordsOwned}</ListItem>
-                    <ListItem>Average Record Price: {snapshot.summary?.averageRecordPrice}</ListItem>
-                    <ListItem>Median Record Price: {snapshot.summary?.medianRecordPrice}</ListItem>
-                    <ListItem>Estimated Floor Value: {snapshot.summary?.estimatedFloorValue}</ListItem>
-                  </List>
-                </div>
+                <InlineGrid>
+                  <Subheading>Summary</Subheading>
+                  <DefinitionGrid
+                    items={[
+                      {
+                        label: 'Total Records Owned',
+                        value: snapshot.summary?.totalRecordsOwned
+                      },
+                      {
+                        label: 'Average Record Price',
+                        value: snapshot.summary?.averageRecordPrice
+                      },
+                      {
+                        label: 'Median Record Price',
+                        value: snapshot.summary?.medianRecordPrice
+                      },
+                      {
+                        label: 'Estimated Floor Value',
+                        value: snapshot.summary?.estimatedFloorValue
+                      }
+                    ]}
+                  />
+                </InlineGrid>
 
-                <div>
-                  <h2>Top Valuable</h2>
-                  {snapshot.topValuable?.totalValue && <p>Total Value: {snapshot.topValuable.totalValue}</p>}
-                  <List as='ol'>
-                    {(snapshot.topValuable?.items || []).map(item => (
-                      <ListItem as='li' key={item.releaseId}>
+                <InlineGrid>
+                  <Subheading>Top Valuable</Subheading>
+                  {snapshot.topValuable?.totalValue ? (
+                    <Meta>Total Value: {snapshot.topValuable.totalValue}</Meta>
+                  ) : null}
+                  <GridList
+                    ordered
+                    items={snapshot.topValuable?.items || []}
+                    getKey={item => item.releaseId}
+                    renderItem={item => (
+                      <>
                         <Link to={`/releases/${item.releaseId}`}>
                           #{item.rank} {item.artist} - {item.title}
                         </Link>{' '}
-                        ({item.year}) - {item.format?.name} x{item.format?.qty} [{item.format?.descriptions}] - Value: {item.value} | Have: {item.have} | Want: {item.want}
-                      </ListItem>
-                    ))}
-                  </List>
-                </div>
+                        ({item.year}) - {item.format?.name} x{item.format?.qty}{' '}
+                        [{item.format?.descriptions}] - Value: {item.value} |
+                        Have: {item.have} | Want: {item.want}
+                      </>
+                    )}
+                  />
+                </InlineGrid>
 
-                <div>
-                  <h2>Collection Insights</h2>
-                  <List>
-                    <ListItem>
-                      Most Common Artist: {snapshot.collectionInsights?.mostCommonArtist?.artist} ({snapshot.collectionInsights?.mostCommonArtist?.count})
-                    </ListItem>
-                    <ListItem>
-                      Most Valuable Artist: {snapshot.collectionInsights?.mostValuableArtist?.artist} - {snapshot.collectionInsights?.mostValuableArtist?.value}
-                    </ListItem>
-                    <ListItem>
-                      Highest Average Price Artist: {snapshot.collectionInsights?.highestAveragePriceArtist?.artist} - {snapshot.collectionInsights?.highestAveragePriceArtist?.average}
-                    </ListItem>
-                    <ListItem>
-                      Most Common Format: {snapshot.collectionInsights?.mostCommonFormat?.format} ({snapshot.collectionInsights?.mostCommonFormat?.count})
-                    </ListItem>
-                  </List>
-                </div>
-              </div>
+                <InlineGrid>
+                  <Subheading>Collection Insights</Subheading>
+                  <DefinitionGrid
+                    items={[
+                      {
+                        label: 'Most Common Artist',
+                        value: snapshot.collectionInsights?.mostCommonArtist
+                          ? `${snapshot.collectionInsights.mostCommonArtist.artist} (${snapshot.collectionInsights.mostCommonArtist.count})`
+                          : null
+                      },
+                      {
+                        label: 'Most Valuable Artist',
+                        value: snapshot.collectionInsights?.mostValuableArtist
+                          ? `${snapshot.collectionInsights.mostValuableArtist.artist} - ${snapshot.collectionInsights.mostValuableArtist.value}`
+                          : null
+                      },
+                      {
+                        label: 'Highest Average Price Artist',
+                        value: snapshot.collectionInsights
+                          ?.highestAveragePriceArtist
+                          ? `${snapshot.collectionInsights.highestAveragePriceArtist.artist} - ${snapshot.collectionInsights.highestAveragePriceArtist.average}`
+                          : null
+                      },
+                      {
+                        label: 'Most Common Format',
+                        value: snapshot.collectionInsights?.mostCommonFormat
+                          ? `${snapshot.collectionInsights.mostCommonFormat.format} (${snapshot.collectionInsights.mostCommonFormat.count})`
+                          : null
+                      }
+                    ]}
+                  />
+                </InlineGrid>
+              </PanelStack>
             )}
-          </Section>
+          </GridPanel>
 
-          <Section>
-            <SectionTitle>Releases</SectionTitle>
+          <GridPanel title='Releases' meta={releaseMeta}>
             {releaseStatus === 'loading' && <p>Loading releases...</p>}
             {releaseStatus === 'failed' && <p>Error: {releaseError}</p>}
-            <Meta>
-              Showing page {releaseListMeta.page} of {Math.ceil((releaseListMeta.total || 0) / (releaseListMeta.pageSize || 1) || 1)}
-            </Meta>
-            <List>
-              {releases.map(release => (
-                <ListItem key={release.releaseId}>
+            <GridList
+              items={releases}
+              getKey={release => release.releaseId}
+              renderItem={release => (
+                <>
                   <Link to={`/releases/${release.releaseId}`}>
                     {release.releaseId} - {release.artist} - {release.title}
                   </Link>{' '}
                   {release.format ? `(${release.format})` : ''}
-                </ListItem>
-              ))}
-            </List>
+                </>
+              )}
+            />
             {hasMore && (
               <Button
                 disabled={releaseStatus === 'loading'}
-                onClick={() => dispatch(fetchReleases({ page: (releaseListMeta.page || 1) + 1 }))}
+                onClick={() =>
+                  dispatch(fetchReleases({ page: releasePage + 1 }))
+                }
               >
                 {releaseStatus === 'loading' ? 'Loading…' : 'View more'}
               </Button>
             )}
-          </Section>
+          </GridPanel>
         </Container>
       </ScrollArea>
     </PageShell>

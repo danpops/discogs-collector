@@ -1,16 +1,27 @@
 import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { Link, useParams } from 'react-router-dom'
-import { fetchReleaseById, selectReleaseDetail, selectReleaseDetailStatus, selectReleaseDetailError } from '../../store/releasesSlice'
+import { useParams } from 'react-router-dom'
+import {
+  fetchReleaseById,
+  selectReleaseDetail,
+  selectReleaseDetailStatus,
+  selectReleaseDetailError
+} from '../../store/releasesSlice'
 import ReleaseDetail from '../../components/ReleaseDetail'
 import { Container, BackLink, PageShell, ScrollArea } from './styles'
 
 function ReleasePage () {
   const { releaseId } = useParams()
   const dispatch = useDispatch()
-  const detail = useSelector(state => selectReleaseDetail(state, Number(releaseId)))
-  const status = useSelector(state => selectReleaseDetailStatus(state, Number(releaseId)))
-  const error = useSelector(state => selectReleaseDetailError(state, Number(releaseId)))
+  const detail = useSelector(state =>
+    selectReleaseDetail(state, Number(releaseId))
+  )
+  const status = useSelector(state =>
+    selectReleaseDetailStatus(state, Number(releaseId))
+  )
+  const error = useSelector(state =>
+    selectReleaseDetailError(state, Number(releaseId))
+  )
 
   useEffect(() => {
     if (!detail) {

@@ -1,11 +1,11 @@
 import { Table, TableHeadCell, TableHeader, TableRow } from './styles'
 
-function TracklistTable ({ tracklist = [] }) {
+function TracklistTable ({ tracklist = [], title = 'Tracklist' }) {
   if (!tracklist.length) return null
 
   return (
     <div>
-      <h3>Tracklist</h3>
+      {title ? <h3>{title}</h3> : null}
       <Table>
         <thead>
           <TableHeader>
@@ -17,7 +17,9 @@ function TracklistTable ({ tracklist = [] }) {
         </thead>
         <tbody>
           {tracklist.map((track, index) => (
-            <TableRow key={`${track.position || index}-${track.title || index}`}>
+            <TableRow
+              key={`${track.position || index}-${track.title || index}`}
+            >
               <td>{track.position}</td>
               <td>{track.type_}</td>
               <td>{track.title}</td>

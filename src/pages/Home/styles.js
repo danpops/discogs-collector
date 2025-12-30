@@ -20,29 +20,25 @@ export const Container = styled.div`
   padding: 1rem;
 `
 
-export const Section = styled.section`
-  border: 0.0625rem solid ${colors.border};
-  padding: 0.75rem;
-  border-radius: 0.25rem;
-  background: ${colors.panelBg};
-`
-
-export const SectionTitle = styled.h1`
-  margin: 0 0 0.75rem;
-  font-size: ${fontSizes.xl};
-`
-
-export const List = styled.ul`
-  list-style: none;
-  padding: 0;
-  margin: 0;
+export const PanelStack = styled.div`
   display: grid;
-  gap: 0.375rem;
+  gap: 0.75rem;
 `
 
-export const ListItem = styled.li`
-  padding: 0.375rem 0;
-  border-bottom: 0.0625rem solid ${colors.tableBorder};
+export const Subheading = styled.h3`
+  margin: 0;
+  font-size: ${fontSizes.md};
+`
+
+export const InlineGrid = styled.div`
+  display: grid;
+  gap: 0.5rem;
+`
+
+export const Meta = styled.p`
+  margin: 0 0 0.5rem;
+  color: ${colors.textMuted};
+  font-size: ${fontSizes.sm};
 `
 
 export const Button = styled.button`
@@ -56,9 +52,4 @@ export const Button = styled.button`
     cursor: not-allowed;
     opacity: 0.6;
   }
-`
-
-export const Meta = styled.p`
-  margin: 0 0 0.5rem;
-  color: ${colors.textMuted};
 `

@@ -25,7 +25,9 @@ export const fetchReleaseById = createAsyncThunk(
     const query = new URLSearchParams()
     if (day) query.set('day', day)
     const response = await fetch(
-      `${API_BASE}/api/releases/${releaseId}${query.toString() ? `?${query.toString()}` : ''}`
+      `${API_BASE}/api/releases/${releaseId}${
+        query.toString() ? `?${query.toString()}` : ''
+      }`
     )
     if (!response.ok) {
       return rejectWithValue(`Request failed with status ${response.status}`)
@@ -53,9 +55,9 @@ const releasesSlice = createSlice({
   name: 'releases',
   initialState,
   reducers: {},
-  extraReducers: (builder) => {
+  extraReducers: builder => {
     builder
-      .addCase(fetchReleases.pending, (state) => {
+      .addCase(fetchReleases.pending, state => {
         state.status = 'loading'
         state.error = null
       })
@@ -95,12 +97,15 @@ const releasesSlice = createSlice({
   }
 })
 
-export const selectReleaseList = (state) => state.releases.list
-export const selectReleaseListItems = (state) => state.releases.list.items || []
-export const selectReleaseListStatus = (state) => state.releases.status
-export const selectReleaseListError = (state) => state.releases.error
-export const selectReleaseDetail = (state, releaseId) => state.releases.details[releaseId]
-export const selectReleaseDetailStatus = (state, releaseId) => state.releases.detailStatus[releaseId]
-export const selectReleaseDetailError = (state, releaseId) => state.releases.detailError[releaseId]
+export const selectReleaseList = state => state.releases.list
+export const selectReleaseListItems = state => state.releases.list.items || []
+export const selectReleaseListStatus = state => state.releases.status
+export const selectReleaseListError = state => state.releases.error
+export const selectReleaseDetail = (state, releaseId) =>
+  state.releases.details[releaseId]
+export const selectReleaseDetailStatus = (state, releaseId) =>
+  state.releases.detailStatus[releaseId]
+export const selectReleaseDetailError = (state, releaseId) =>
+  state.releases.detailError[releaseId]
 
 export default releasesSlice.reducer
