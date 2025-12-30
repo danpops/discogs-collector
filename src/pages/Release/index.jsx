@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { Link, useParams } from 'react-router-dom'
 import { fetchReleaseById, selectReleaseDetail, selectReleaseDetailStatus, selectReleaseDetailError } from '../../store/releasesSlice'
 import ReleaseDetail from '../../components/ReleaseDetail'
-import { Container, BackLink } from './styles'
+import { Container, BackLink, PageShell, ScrollArea } from './styles'
 
 function ReleasePage () {
   const { releaseId } = useParams()
@@ -19,13 +19,17 @@ function ReleasePage () {
   }, [dispatch, releaseId, detail])
 
   return (
-    <Container>
-      <BackLink to='/'>Back</BackLink>
-      <h1>Release {releaseId}</h1>
-      {status === 'loading' && <p>Loading release...</p>}
-      {status === 'failed' && <p>Error: {error}</p>}
-      {detail && <ReleaseDetail detail={detail} />}
-    </Container>
+    <PageShell>
+      <ScrollArea>
+        <Container>
+          <BackLink to='/'>Back</BackLink>
+          <h1>Release {releaseId}</h1>
+          {status === 'loading' && <p>Loading release...</p>}
+          {status === 'failed' && <p>Error: {error}</p>}
+          {detail && <ReleaseDetail detail={detail} />}
+        </Container>
+      </ScrollArea>
+    </PageShell>
   )
 }
 

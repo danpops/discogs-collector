@@ -13,7 +13,7 @@ export const TableHeader = styled.tr`
 export const TableHeadCell = styled.th`
   text-align: left;
   padding: 0.5rem;
-  border-bottom: 1px solid ${colors.border};
+  border-bottom: 0.0625rem solid ${colors.border};
 `
 
 export const TableRow = styled.tr`
@@ -23,6 +23,6 @@ export const TableRow = styled.tr`
 
   td {
     padding: 0.5rem;
-    border-bottom: 1px solid ${colors.tableBorder};
+    border-bottom: 0.0625rem solid ${colors.tableBorder};
   }
 `

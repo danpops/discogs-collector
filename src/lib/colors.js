@@ -1,13 +1,13 @@
 export const colors = {
-  border: '#e0e0e0',
-  mutedBorder: '#d0d0d0',
-  tableBorder: '#f0f0f0',
-  panelBg: '#ffffff',
-  subtleBg: '#f8f8f8',
-  altRowBg: '#fafafa',
-  codeBg: '#f7f7f7',
+  border: '#E0E0E0',
+  mutedBorder: '#D0D0D0',
+  tableBorder: '#F0F0F0',
+  panelBg: '#FFFFFF',
+  subtleBg: '#F8F8F8',
+  altRowBg: '#FAFAFA',
+  codeBg: '#F7F7F7',
   textMuted: '#555555',
-  link: '#1d4ed8'
+  link: '#1D4ED8'
 }
 
 export default colors

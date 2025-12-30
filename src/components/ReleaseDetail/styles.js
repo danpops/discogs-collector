@@ -8,7 +8,7 @@ export const Container = styled.div`
 `
 
 export const Section = styled.section`
-  border: 1px solid ${colors.border};
+  border: 0.0625rem solid ${colors.border};
   padding: 0.75rem;
 `
 
@@ -45,5 +45,5 @@ export const RawPayload = styled.pre`
   word-break: break-word;
   background: ${colors.codeBg};
   padding: 0.5rem;
-  border: 1px solid ${colors.border};
+  border: 0.0625rem solid ${colors.border};
 `

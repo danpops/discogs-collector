@@ -11,7 +11,7 @@ export const ImagesList = styled.ul`
 `
 
 export const ImageItem = styled.li`
-  border: 1px solid ${colors.border};
+  border: 0.0625rem solid ${colors.border};
   padding: 0.5rem;
 `
 
