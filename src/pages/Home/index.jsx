@@ -88,9 +88,11 @@ function HomePage () {
 
                 <InlineGrid>
                   <Subheading>Top Valuable</Subheading>
-                  {snapshot.topValuable?.totalValue ? (
-                    <Meta>Total Value: {snapshot.topValuable.totalValue}</Meta>
-                  ) : null}
+                  {snapshot.topValuable?.totalValue
+                    ? (
+                      <Meta>Total Value: {snapshot.topValuable.totalValue}</Meta>
+                      )
+                    : null}
                   <GridList
                     ordered
                     items={snapshot.topValuable?.items || []}
@@ -163,8 +165,7 @@ function HomePage () {
               <Button
                 disabled={releaseStatus === 'loading'}
                 onClick={() =>
-                  dispatch(fetchReleases({ page: releasePage + 1 }))
-                }
+                  dispatch(fetchReleases({ page: releasePage + 1 }))}
               >
                 {releaseStatus === 'loading' ? 'Loading…' : 'View more'}
               </Button>
