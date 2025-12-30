@@ -7,27 +7,20 @@ import {
   selectReleaseDetailStatus,
   selectReleaseDetailError
 } from '../../store/releasesSlice'
-import ReleaseDetail from '../../components/ReleaseDetail'
-import {
-  CustomLink,
-  Container,
-  HeaderRow,
-  PageShell,
-  PageWrapper,
-  Title
-} from '../../components/Layout'
+import ReleasePageContent from '../../components/ReleasePage'
 
 function ReleasePage () {
   const { releaseId } = useParams()
   const dispatch = useDispatch()
+  const releaseIdNumber = Number(releaseId)
   const detail = useSelector(state =>
-    selectReleaseDetail(state, Number(releaseId))
+    selectReleaseDetail(state, releaseIdNumber)
   )
   const status = useSelector(state =>
-    selectReleaseDetailStatus(state, Number(releaseId))
+    selectReleaseDetailStatus(state, releaseIdNumber)
   )
   const error = useSelector(state =>
-    selectReleaseDetailError(state, Number(releaseId))
+    selectReleaseDetailError(state, releaseIdNumber)
   )
 
   useEffect(() => {
@@ -37,19 +30,12 @@ function ReleasePage () {
   }, [dispatch, releaseId, detail])
 
   return (
-    <PageShell>
-      <PageWrapper>
-        <HeaderRow>
-          <Title>Release {releaseId}</Title>
-          <CustomLink to='/'>← Back</CustomLink>
-        </HeaderRow>
-        <Container>
-          {status === 'loading' && <p>Loading release...</p>}
-          {status === 'failed' && <p>Error: {error}</p>}
-          {detail && <ReleaseDetail detail={detail} />}
-        </Container>
-      </PageWrapper>
-    </PageShell>
+    <ReleasePageContent
+      releaseId={releaseId}
+      status={status}
+      error={error}
+      detail={detail}
+    />
   )
 }
 

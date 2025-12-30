@@ -1,5 +1,4 @@
 import styled from 'styled-components'
-import { Link } from 'react-router-dom'
 import colors from '../../lib/colors'
 import { fontSizes } from '../../lib/fonts'
 
@@ -9,24 +8,6 @@ const statusColors = {
   running: colors.statusRunningBg,
   pending: colors.statusPendingBg
 }
-
-export const HeaderRow = styled.div`
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.75rem;
-  align-items: center;
-`
-
-export const Title = styled.h1`
-  margin: 0;
-  font-size: ${fontSizes.xl};
-`
-
-export const BackLink = styled(Link)`
-  color: ${colors.link};
-  text-decoration: none;
-  font-size: ${fontSizes.sm};
-`
 
 export const Form = styled.form`
   display: grid;

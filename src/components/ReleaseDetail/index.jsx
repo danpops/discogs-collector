@@ -29,9 +29,11 @@ function ReleaseDetail ({ detail }) {
     <GridPanel>
       <Container>
         <InfoGrid>
-          {firstImage ? (
-            <AlbumArt src={firstImage.uri} alt={detail.title} />
-          ) : null}
+          {firstImage
+            ? (
+              <AlbumArt src={firstImage.uri} alt={detail.title} />
+              )
+            : null}
           <DefinitionGrid
             items={[
               { label: 'Artist', value: detail.artist },
@@ -63,11 +65,13 @@ function ReleaseDetail ({ detail }) {
             items={[
               {
                 label: 'Release URL',
-                value: discogs.uri ? (
-                  <a href={discogs.uri} target='_blank' rel='noreferrer'>
-                    Open
-                  </a>
-                ) : null
+                value: discogs.uri
+                  ? (
+                    <a href={discogs.uri} target='_blank' rel='noreferrer'>
+                      Open
+                    </a>
+                    )
+                  : null
               },
               {
                 label: 'Genres',
@@ -91,91 +95,104 @@ function ReleaseDetail ({ detail }) {
             ]}
           />
 
-          {discogs.formats?.length ? (
-            <InlineGrid>
-              <Subheading>Formats</Subheading>
-              <GridList
-                items={discogs.formats}
-                getKey={(fmt, idx) => `${fmt.name || 'fmt'}-${idx}`}
-                renderItem={fmt => (
-                  <span>
-                    {fmt.name} x{fmt.qty} [{(fmt.descriptions || []).join(', ')}
-                    ]
-                  </span>
-                )}
-              />
-            </InlineGrid>
-          ) : null}
+          {discogs.formats?.length
+            ? (
+              <InlineGrid>
+                <Subheading>Formats</Subheading>
+                <GridList
+                  items={discogs.formats}
+                  getKey={(fmt, idx) => `${fmt.name || 'fmt'}-${idx}`}
+                  renderItem={fmt => (
+                    <span>
+                      {fmt.name} x{fmt.qty} [{(fmt.descriptions || []).join(', ')}
+                      ]
+                    </span>
+                  )}
+                />
+              </InlineGrid>
+              )
+            : null}
 
-          {discogs.labels?.length ? (
-            <InlineGrid>
-              <Subheading>Labels (Discogs)</Subheading>
-              <GridList
-                items={discogs.labels}
-                getKey={(label, idx) => `${label.id || idx}`}
-                renderItem={label => (
-                  <>
-                    {label.name} {label.catno ? `(${label.catno})` : ''}{' '}
-                    {label.resource_url ? (
-                      <a
-                        href={label.resource_url}
-                        target='_blank'
-                        rel='noreferrer'
-                      >
-                        Link
-                      </a>
-                    ) : null}
-                  </>
-                )}
-              />
-            </InlineGrid>
-          ) : null}
+          {discogs.labels?.length
+            ? (
+              <InlineGrid>
+                <Subheading>Labels (Discogs)</Subheading>
+                <GridList
+                  items={discogs.labels}
+                  getKey={(label, idx) => `${label.id || idx}`}
+                  renderItem={label => (
+                    <>
+                      {label.name} {label.catno ? `(${label.catno})` : ''}{' '}
+                      {label.resource_url
+                        ? (
+                          <a
+                            href={label.resource_url}
+                            target='_blank'
+                            rel='noreferrer'
+                          >
+                            Link
+                          </a>
+                          )
+                        : null}
+                    </>
+                  )}
+                />
+              </InlineGrid>
+              )
+            : null}
 
-          {discogs.identifiers?.length ? (
-            <InlineGrid>
-              <Subheading>Identifiers</Subheading>
-              <GridList
-                items={discogs.identifiers}
-                getKey={(identifier, idx) =>
-                  `${identifier.type || 'id'}-${idx}`
-                }
-                renderItem={identifier => (
-                  <span>
-                    {identifier.type}{' '}
-                    {identifier.description
-                      ? `(${identifier.description})`
-                      : ''}
-                    : {identifier.value}
-                  </span>
-                )}
-              />
-            </InlineGrid>
-          ) : null}
+          {discogs.identifiers?.length
+            ? (
+              <InlineGrid>
+                <Subheading>Identifiers</Subheading>
+                <GridList
+                  items={discogs.identifiers}
+                  getKey={(identifier, idx) =>
+                  `${identifier.type || 'id'}-${idx}`}
+                  renderItem={identifier => (
+                    <span>
+                      {identifier.type}{' '}
+                      {identifier.description
+                        ? `(${identifier.description})`
+                        : ''}
+                      : {identifier.value}
+                    </span>
+                  )}
+                />
+              </InlineGrid>
+              )
+            : null}
         </InlineGrid>
 
-        {discogs.community ? (
-          <DefinitionGrid
-            items={[
-              { label: 'Have', value: discogs.community.have },
-              { label: 'Want', value: discogs.community.want },
-              { label: 'Rating Count', value: discogs.community.rating?.count },
-              {
-                label: 'Rating Average',
-                value: discogs.community.rating?.average
-              }
-            ]}
-          />
-        ) : null}
+        {discogs.community
+          ? (
+            <DefinitionGrid
+              items={[
+                { label: 'Have', value: discogs.community.have },
+                { label: 'Want', value: discogs.community.want },
+                { label: 'Rating Count', value: discogs.community.rating?.count },
+                {
+                  label: 'Rating Average',
+                  value: discogs.community.rating?.average
+                }
+              ]}
+            />
+            )
+          : null}
 
         {discogs.notes ? <RawPayload>{discogs.notes}</RawPayload> : null}
 
-        {hasImages ? (
-          <ReleaseImages title={null} images={discogs.images || []} />
-        ) : null}
+        {hasImages
+          ? (
+            <ReleaseImages title={null} images={discogs.images || []} />
+            )
+          : null}
 
-        {hasTracklist ? (
-          <TracklistTable title={null} tracklist={discogs.tracklist || []} />
-        ) : null}
+        {hasTracklist
+          ? (
+            <TracklistTable title={null} tracklist={discogs.tracklist || []} />
+            )
+          : null}
 
         {/* <RawPayload>{JSON.stringify(discogs, null, 2)}</RawPayload> */}
       </Container>
