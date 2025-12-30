@@ -1,3 +1,4 @@
+import { Container } from '../Layout'
 import {
   Subheading,
   Table,
@@ -12,7 +13,7 @@ function TracklistTable ({ tracklist = [], title = 'Tracklist' }) {
   if (!tracklist.length) return null
 
   return (
-    <div>
+    <Container>
       {title ? <Subheading as='h3'>{title}</Subheading> : null}
       <TableWrapper>
         <Table>
@@ -36,7 +37,7 @@ function TracklistTable ({ tracklist = [], title = 'Tracklist' }) {
           </tbody>
         </Table>
       </TableWrapper>
-    </div>
+    </Container>
   )
 }
 

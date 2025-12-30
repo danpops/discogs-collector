@@ -3,7 +3,7 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 export const fetchDiscogsSnapshot = createAsyncThunk(
   'discogs/fetchSnapshot',
   async (_, { rejectWithValue }) => {
-    const response = await fetch('http://localhost:8080/api/discogs/snapshot')
+    const response = await fetch('http://localhost:8080/api/discogs/snapshot?top=20')
     if (!response.ok) {
       const message = `Request failed with status ${response.status}`
       return rejectWithValue(message)
