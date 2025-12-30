@@ -17,16 +17,15 @@ import {
 import GridPanel from '../../components/GridPanel'
 import DefinitionGrid from '../../components/DefinitionGrid'
 import GridList from '../../components/GridList'
+import { PanelStack, Subheading, InlineGrid, Meta, Button } from './styles'
 import {
+  CustomLink,
   Container,
+  HeaderRow,
   PageShell,
-  ScrollArea,
-  PanelStack,
-  Subheading,
-  InlineGrid,
-  Meta,
-  Button
-} from './styles'
+  PageWrapper,
+  Title
+} from '../../components/Layout'
 
 function HomePage () {
   const dispatch = useDispatch()
@@ -52,9 +51,13 @@ function HomePage () {
 
   return (
     <PageShell>
-      <ScrollArea>
+      <PageWrapper>
+        <HeaderRow>
+          <Title>{snapshot?.title || 'Discogs Collection Snapshot'}</Title>
+          <CustomLink to='/refresh'>Go To Refresh</CustomLink>
+        </HeaderRow>
         <Container>
-          <GridPanel title={snapshot?.title || 'Discogs Collection Snapshot'}>
+          <GridPanel>
             {snapshotStatus === 'loading' && <p>Loading snapshot...</p>}
             {snapshotStatus === 'failed' && <p>Error: {snapshotError}</p>}
 
@@ -67,49 +70,24 @@ function HomePage () {
                   <DefinitionGrid
                     items={[
                       {
-                        label: 'Total Records Owned',
+                        label: 'Total Albums Owned',
                         value: snapshot.summary?.totalRecordsOwned
                       },
                       {
                         label: 'Average Record Price',
-                        value: snapshot.summary?.averageRecordPrice
+                        value: `$${snapshot.summary?.averageRecordPrice} (CAD)`
                       },
                       {
                         label: 'Median Record Price',
-                        value: snapshot.summary?.medianRecordPrice
+                        value: `$${snapshot.summary?.medianRecordPrice} (CAD)`
                       },
                       {
                         label: 'Estimated Floor Value',
-                        value: snapshot.summary?.estimatedFloorValue
+                        value: `$${snapshot.summary?.estimatedFloorValue} (CAD)`
                       }
                     ]}
                   />
                 </InlineGrid>
-
-                <InlineGrid>
-                  <Subheading>Top Valuable</Subheading>
-                  {snapshot.topValuable?.totalValue
-                    ? (
-                      <Meta>Total Value: {snapshot.topValuable.totalValue}</Meta>
-                      )
-                    : null}
-                  <GridList
-                    ordered
-                    items={snapshot.topValuable?.items || []}
-                    getKey={item => item.releaseId}
-                    renderItem={item => (
-                      <>
-                        <Link to={`/releases/${item.releaseId}`}>
-                          #{item.rank} {item.artist} - {item.title}
-                        </Link>{' '}
-                        ({item.year}) - {item.format?.name} x{item.format?.qty}{' '}
-                        [{item.format?.descriptions}] - Value: {item.value} |
-                        Have: {item.have} | Want: {item.want}
-                      </>
-                    )}
-                  />
-                </InlineGrid>
-
                 <InlineGrid>
                   <Subheading>Collection Insights</Subheading>
                   <DefinitionGrid
@@ -123,14 +101,14 @@ function HomePage () {
                       {
                         label: 'Most Valuable Artist',
                         value: snapshot.collectionInsights?.mostValuableArtist
-                          ? `${snapshot.collectionInsights.mostValuableArtist.artist} - ${snapshot.collectionInsights.mostValuableArtist.value}`
+                          ? `${snapshot.collectionInsights.mostValuableArtist.artist} - $${snapshot.collectionInsights.mostValuableArtist.value} (CAD)`
                           : null
                       },
                       {
                         label: 'Highest Average Price Artist',
                         value: snapshot.collectionInsights
                           ?.highestAveragePriceArtist
-                          ? `${snapshot.collectionInsights.highestAveragePriceArtist.artist} - ${snapshot.collectionInsights.highestAveragePriceArtist.average}`
+                          ? `${snapshot.collectionInsights.highestAveragePriceArtist.artist} - $${snapshot.collectionInsights.highestAveragePriceArtist.average} (CAD)`
                           : null
                       },
                       {
@@ -140,6 +118,26 @@ function HomePage () {
                           : null
                       }
                     ]}
+                  />
+                </InlineGrid>
+                <InlineGrid>
+                  <Subheading>Top Valuable</Subheading>
+                  {snapshot.topValuable?.totalValue ? (
+                    <Meta>Total Value: {snapshot.topValuable.totalValue}</Meta>
+                  ) : null}
+                  <GridList
+                    ordered
+                    items={snapshot.topValuable?.items || []}
+                    getKey={item => item.releaseId}
+                    renderItem={item => (
+                      <>
+                        <Link to={`/releases/${item.releaseId}`}>
+                          #{item.rank} {item.artist} - {item.title}
+                        </Link>{' '}
+                        ({item.year}) - {item.format?.name} - Value:{' '}
+                        ${item.value} (CAD) | Have: {item.have} | Want: {item.want}
+                      </>
+                    )}
                   />
                 </InlineGrid>
               </PanelStack>
@@ -165,14 +163,15 @@ function HomePage () {
               <Button
                 disabled={releaseStatus === 'loading'}
                 onClick={() =>
-                  dispatch(fetchReleases({ page: releasePage + 1 }))}
+                  dispatch(fetchReleases({ page: releasePage + 1 }))
+                }
               >
                 {releaseStatus === 'loading' ? 'Loading…' : 'View more'}
               </Button>
             )}
           </GridPanel>
         </Container>
-      </ScrollArea>
+      </PageWrapper>
     </PageShell>
   )
 }

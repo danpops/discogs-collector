@@ -2,24 +2,6 @@ import styled from 'styled-components'
 import colors from '../../lib/colors'
 import { fontSizes } from '../../lib/fonts'
 
-export const PageShell = styled.div`
-  height: 100vh;
-  display: grid;
-  grid-template-rows: 1fr;
-  overflow: hidden;
-`
-
-export const ScrollArea = styled.div`
-  overflow-y: auto;
-  display: grid;
-`
-
-export const Container = styled.div`
-  display: grid;
-  gap: 1.25rem;
-  padding: 1rem;
-`
-
 export const PanelStack = styled.div`
   display: grid;
   gap: 0.75rem;

@@ -13,46 +13,6 @@ function ReleaseImages ({ images = [], title = 'Images' }) {
               src={img.uri150 || img.uri}
               alt={img.type || 'image'}
             />
-            <p>Type: {img.type}</p>
-            <p>
-              URI:{' '}
-              {img.uri
-                ? (
-                  <a href={img.uri} target='_blank' rel='noreferrer'>
-                    View
-                  </a>
-                  )
-                : (
-                    '—'
-                  )}
-            </p>
-            <p>
-              Resource:{' '}
-              {img.resource_url
-                ? (
-                  <a href={img.resource_url} target='_blank' rel='noreferrer'>
-                    View
-                  </a>
-                  )
-                : (
-                    '—'
-                  )}
-            </p>
-            <p>
-              Thumbnail:{' '}
-              {img.uri150
-                ? (
-                  <a href={img.uri150} target='_blank' rel='noreferrer'>
-                    View
-                  </a>
-                  )
-                : (
-                    '—'
-                  )}
-            </p>
-            <p>
-              Size: {img.width}x{img.height}
-            </p>
           </ImageItem>
         ))}
       </ImagesList>

@@ -5,7 +5,7 @@ import { fontSizes } from '../../lib/fonts'
 export const Grid = styled.dl`
   display: grid;
   gap: 0.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(0, auto));
   margin: 0;
 `
 
@@ -21,7 +21,7 @@ export const Item = styled.div`
 export const Label = styled.dt`
   margin: 0;
   color: ${colors.textMuted};
-  font-size: ${fontSizes.sm};
+  font-size: ${fontSizes.md};
 `
 
 export const Value = styled.dd`

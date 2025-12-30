@@ -10,28 +10,6 @@ const statusColors = {
   pending: colors.statusPendingBg
 }
 
-export const PageShell = styled.div`
-  height: 100vh;
-  display: grid;
-  grid-template-rows: 1fr;
-  overflow: hidden;
-`
-export const PageWrapper = styled.div`
-  display: grid;
-  grid-template-rows: auto 1fr;
-  gap: 1rem;
-  padding: 1rem;
-  min-height: 0;
-  overflow: hidden;
-`
-export const Container = styled.div`
-  display: grid;
-  grid-template-rows: repeat(4, minmax(0, auto));
-  grid-template-columns: 1fr;
-  gap: 1rem;
-  height: 100%;
-  min-height: 0;
-`
 export const HeaderRow = styled.div`
   display: grid;
   grid-template-columns: 1fr auto;

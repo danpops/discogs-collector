@@ -8,7 +8,14 @@ import {
   selectReleaseDetailError
 } from '../../store/releasesSlice'
 import ReleaseDetail from '../../components/ReleaseDetail'
-import { Container, BackLink, PageShell, ScrollArea } from './styles'
+import {
+  CustomLink,
+  Container,
+  HeaderRow,
+  PageShell,
+  PageWrapper,
+  Title
+} from '../../components/Layout'
 
 function ReleasePage () {
   const { releaseId } = useParams()
@@ -31,15 +38,17 @@ function ReleasePage () {
 
   return (
     <PageShell>
-      <Container>
-        <ScrollArea>
-          <BackLink to='/'>Back</BackLink>
-          <h1>Release {releaseId}</h1>
+      <PageWrapper>
+        <HeaderRow>
+          <Title>Release {releaseId}</Title>
+          <CustomLink to='/'>← Back</CustomLink>
+        </HeaderRow>
+        <Container>
           {status === 'loading' && <p>Loading release...</p>}
           {status === 'failed' && <p>Error: {error}</p>}
           {detail && <ReleaseDetail detail={detail} />}
-        </ScrollArea>
-      </Container>
+        </Container>
+      </PageWrapper>
     </PageShell>
   )
 }

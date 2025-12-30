@@ -7,6 +7,7 @@ export const List = styled.ul`
   margin: 0;
   display: grid;
   gap: 0.375rem;
+  overflow-y: scroll;
 `
 
 export const ListItem = styled.li`

@@ -4,6 +4,13 @@ import colors from '../../lib/colors'
 export const Table = styled.table`
   width: 100%;
   border-collapse: collapse;
+  overflow: auto;
+
+  tbody {
+    height: 100%;
+    min-height: 0;
+    overflow-y: scroll;
+  }
 `
 
 export const TableHeader = styled.tr`

@@ -19,11 +19,6 @@ import {
   startRefresh
 } from '../../store/refreshSlice'
 import {
-  PageShell,
-  Container,
-  HeaderRow,
-  Title,
-  BackLink,
   Form,
   Field,
   Label,
@@ -44,9 +39,16 @@ import {
   MetaText,
   Badge,
   ActionsRow,
-  Divider,
-  PageWrapper
+  Divider
 } from './styles'
+import {
+  CustomLink,
+  Container,
+  HeaderRow,
+  PageShell,
+  PageWrapper,
+  Title
+} from '../../components/Layout'
 
 function RefreshPage () {
   const dispatch = useDispatch()
@@ -189,7 +191,7 @@ function RefreshPage () {
       <PageWrapper>
         <HeaderRow>
           <Title>Collection Refresh</Title>
-          <BackLink to='/'>← Back to snapshot</BackLink>
+          <CustomLink to='/'>← Back to snapshot</CustomLink>
         </HeaderRow>
         <Container>
           <GridPanel title='Start a refresh' meta='POST /api/discogs/refresh'>

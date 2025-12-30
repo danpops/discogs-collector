@@ -29,7 +29,7 @@ export const RawPayload = styled.pre`
 export const InfoGrid = styled.div`
   display: grid;
   gap: 0.75rem;
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  grid-template-columns: auto 1fr;
   align-items: start;
 
   @media (max-width: 48rem) {

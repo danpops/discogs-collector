@@ -37,6 +37,6 @@ export const Content = styled.div`
   grid-auto-rows: minmax(0, auto);
   align-content: start;
   gap: 0.75rem;
-  overflow: hidden;
+  overflow: scroll;
   height: 100%;
 `
