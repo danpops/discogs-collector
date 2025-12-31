@@ -25,6 +25,8 @@ export const InfoGrid = styled.div`
   gap: 0.75rem;
   grid-template-columns: auto 1fr;
   align-items: start;
+  width: 100%;
+  min-width: 0;
 
   @media (max-width: 48rem) {
     grid-template-columns: 1fr;

@@ -35,7 +35,7 @@ import colors from '../../lib/colors'
 
 const ActionsRow = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, max-content));
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
   gap: 0.5rem;
   align-items: center;
 `

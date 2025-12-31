@@ -6,8 +6,9 @@ import { fontSizes } from '../../lib/fonts'
 export const DefinitionGrid = styled.dl`
   display: grid;
   gap: 0.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(0, auto));
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
   margin: 0;
+  width: 100%;
 `
 
 export const DefinitionItem = styled.div`
@@ -17,6 +18,7 @@ export const DefinitionItem = styled.div`
   border: 0.0625rem solid ${colors.tableBorder};
   border-radius: 0.25rem;
   background: ${colors.subtleBg};
+  min-width: 0;
 `
 
 export const DefinitionLabel = styled.dt`

@@ -10,8 +10,9 @@ export const Panel = styled.section`
   padding: 0.75rem;
   border-radius: 0.25rem;
   background: ${colors.panelBg};
-  overflow: hidden;
   align-items: flex-start;
+  min-width: 0;
+  min-height: 0;
 `
 
 export const PanelHeader = styled.div`
@@ -19,6 +20,12 @@ export const PanelHeader = styled.div`
   grid-template-columns: 1fr auto;
   gap: 0.5rem;
   align-items: end;
+
+  @media (max-width: 40rem) {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    align-items: start;
+  }
 `
 
 export const PanelTitle = styled.h2`
@@ -37,7 +44,8 @@ export const PanelContent = styled.div`
   grid-auto-rows: minmax(0, auto);
   align-content: start;
   gap: 0.75rem;
-  overflow: scroll;
-  height: 100%;
+  overflow: auto;
   min-height: 0;
+  max-height: 100%;
+  width: 100%;
 `
