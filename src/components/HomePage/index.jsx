@@ -11,6 +11,11 @@ import {
   PageWrapper,
   Title
 } from '../Layout'
+import {
+  ReleaseListContainer,
+  ReleasesContainer,
+  ViewMoreContainer
+} from './styles'
 
 function HomePageContent ({
   snapshot,
@@ -88,7 +93,6 @@ function HomePageContent ({
             {snapshot && (
               <Stack>
                 <MetaText as='p'>Date: {snapshot.date}</MetaText>
-
                 <InlineGrid>
                   <Subheading>Summary</Subheading>
                   <DefinitionGrid items={summaryItems} />
@@ -99,13 +103,11 @@ function HomePageContent ({
                 </InlineGrid>
                 <InlineGrid $gap='0.75rem'>
                   <Subheading>Top Valuable</Subheading>
-                  {snapshot.topValuable?.totalValue
-                    ? (
-                      <MetaText as='p'>
-                        Total Value: {snapshot.topValuable.totalValue}
-                      </MetaText>
-                      )
-                    : null}
+                  {snapshot.topValuable?.totalValue ? (
+                    <MetaText as='p'>
+                      Total Value: {snapshot.topValuable.totalValue}
+                    </MetaText>
+                  ) : null}
                   <GridList
                     ordered
                     items={snapshot.topValuable?.items || []}
@@ -116,8 +118,7 @@ function HomePageContent ({
                           #{item.rank} {item.artist} - {item.title}
                         </Link>{' '}
                         ({item.year}) - {item.format?.name} - Value: $
-                        {item.value} (CAD) | Have: {item.have} | Want:{' '}
-                        {item.want}
+                        {item.value} (CAD)
                       </>
                     )}
                   />
@@ -129,26 +130,29 @@ function HomePageContent ({
           <GridPanel title='Releases' meta={releaseMeta}>
             {releaseStatus === 'loading' && <p>Loading releases...</p>}
             {releaseStatus === 'failed' && <p>Error: {releaseError}</p>}
-            <GridList
-              items={releases}
-              getKey={release => release.releaseId}
-              renderItem={release => (
-                <>
-                  <Link to={`/releases/${release.releaseId}`}>
-                    {release.releaseId} - {release.artist} - {release.title}
-                  </Link>{' '}
-                  {release.format ? `(${release.format})` : ''}
-                </>
-              )}
-            />
-            {hasMore && (
-              <Button
-                disabled={releaseStatus === 'loading'}
-                onClick={onLoadMore}
-              >
-                {releaseStatus === 'loading' ? 'Loading…' : 'View more'}
-              </Button>
-            )}
+            <ReleasesContainer>
+              <ReleaseListContainer>
+                <GridList
+                  items={releases}
+                  getKey={release => release.releaseId}
+                  renderItem={release => (
+                    <Link to={`/releases/${release.releaseId}`}>
+                      {release.artist} - {release.title}
+                    </Link>
+                  )}
+                />
+              </ReleaseListContainer>
+              <ViewMoreContainer>
+                {hasMore && (
+                  <Button
+                    disabled={releaseStatus === 'loading'}
+                    onClick={onLoadMore}
+                  >
+                    {releaseStatus === 'loading' ? 'Loading…' : 'View more'}
+                  </Button>
+                )}
+              </ViewMoreContainer>
+            </ReleasesContainer>
           </GridPanel>
         </Container>
       </PageWrapper>

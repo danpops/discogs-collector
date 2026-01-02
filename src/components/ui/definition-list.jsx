@@ -2,13 +2,20 @@ import PropTypes from 'prop-types'
 import styled from 'styled-components'
 import colors from '../../lib/colors'
 import { fontSizes } from '../../lib/fonts'
+import { devices } from '../../lib/devices'
 
 export const DefinitionGrid = styled.dl`
   display: grid;
   gap: 0.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  grid-template-columns: repeat(2, minmax(auto, 1fr));
   margin: 0;
   width: 100%;
+
+  @media ${devices.md} {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    align-content: flex-start;
+  }
 `
 
 export const DefinitionItem = styled.div`
@@ -18,6 +25,7 @@ export const DefinitionItem = styled.div`
   border: 0.0625rem solid ${colors.tableBorder};
   border-radius: 0.25rem;
   background: ${colors.subtleBg};
+  align-content: space-between;
   min-width: 0;
 `
 
@@ -35,8 +43,8 @@ export const DefinitionValue = styled.dd`
 function DefinitionList ({ items }) {
   return (
     <DefinitionGrid>
-      {items.map(({ label, value }) => (
-        <DefinitionItem key={label}>
+      {items.map(({ label, value }, idx) => (
+        <DefinitionItem key={`${label}-${idx}`}>
           <DefinitionLabel>{label}</DefinitionLabel>
           <DefinitionValue>{value ?? '—'}</DefinitionValue>
         </DefinitionItem>

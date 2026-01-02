@@ -42,7 +42,8 @@ export const PanelMeta = styled.span`
 export const PanelContent = styled.div`
   display: grid;
   grid-auto-rows: minmax(0, auto);
-  align-content: start;
+  align-items: flex-start;
+  align-content: flex-start;
   gap: 0.75rem;
   overflow: auto;
   min-height: 0;
