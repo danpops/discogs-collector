@@ -103,11 +103,13 @@ function HomePageContent ({
                 </InlineGrid>
                 <InlineGrid $gap='0.75rem'>
                   <Subheading>Top Valuable</Subheading>
-                  {snapshot.topValuable?.totalValue ? (
-                    <MetaText as='p'>
-                      Total Value: {snapshot.topValuable.totalValue}
-                    </MetaText>
-                  ) : null}
+                  {snapshot.topValuable?.totalValue
+                    ? (
+                      <MetaText as='p'>
+                        Total Value: {snapshot.topValuable.totalValue}
+                      </MetaText>
+                      )
+                    : null}
                   <GridList
                     ordered
                     items={snapshot.topValuable?.items || []}

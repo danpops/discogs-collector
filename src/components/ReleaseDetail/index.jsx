@@ -108,11 +108,13 @@ function LabelItem ({ label }) {
   return (
     <>
       {label.name} {label.catno ? `(${label.catno})` : ''}{' '}
-      {label.resource_url ? (
-        <a href={label.resource_url} target='_blank' rel='noreferrer'>
-          Link
-        </a>
-      ) : null}
+      {label.resource_url
+        ? (
+          <a href={label.resource_url} target='_blank' rel='noreferrer'>
+            Link
+          </a>
+          )
+        : null}
     </>
   )
 }
