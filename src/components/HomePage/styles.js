@@ -3,6 +3,7 @@ import styled from 'styled-components'
 import colors from '../../lib/colors'
 import { fontSizes } from '../../lib/fonts'
 import { MetaText, Stack, Subheading } from '../ui'
+import { devices } from '../../lib/devices'
 
 export const ReleasesContainer = styled.div`
   display: grid;
@@ -104,8 +105,12 @@ export const StatValue = styled.span`
 
 export const InsightGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  grid-template-columns: repeat(1, minmax(0, 1fr));
   gap: 0.75rem;
+
+  @media ${devices.md} {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 `
 
 export const InsightCard = styled.div`
@@ -130,8 +135,13 @@ export const InsightValue = styled.span`
 
 export const ListGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  grid-template-columns: repeat(1, minmax(18rem, 1fr));
   gap: 1rem;
+
+  @media ${devices.lg} {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: flex-start;
+  }
 `
 
 export const ListSection = styled.div`
@@ -163,6 +173,7 @@ export const ListReset = styled.div`
 
 export const RankedItem = styled.div`
   display: grid;
+  grid-template-areas: 'rank details value';
   grid-template-columns: auto 1fr auto;
   gap: 0.75rem;
   padding: 0.85rem;
@@ -171,10 +182,17 @@ export const RankedItem = styled.div`
   background: ${colors.panelBg};
   box-shadow: 0 0.45rem 1.1rem rgba(0, 0, 0, 0.04);
   align-items: center;
+
+  @media ${devices.md} {
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: 1fr;
+  }
 `
 
 export const RankBadge = styled.span`
+  grid-area: rank;
   display: grid;
+  justify-self: flex-start;
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
@@ -187,6 +205,7 @@ export const RankBadge = styled.span`
 `
 
 export const ItemDetails = styled.div`
+  grid-area: details;
   display: grid;
   gap: 0.35rem;
   min-width: 0;
@@ -197,6 +216,7 @@ export const ItemTitle = styled(Link)`
   text-decoration: none;
   font-weight: 700;
   font-size: ${fontSizes.md};
+  display: grid;
 
   &:hover {
     color: ${colors.link};
@@ -223,6 +243,7 @@ export const MetaChip = styled.span`
 `
 
 export const DeltaBadge = styled.span`
+  grid-area: value;
   display: grid;
   justify-self: end;
   padding: 0.35rem 0.75rem;
@@ -231,14 +252,15 @@ export const DeltaBadge = styled.span`
     props.$tone === 'positive'
       ? 'rgba(21, 128, 61, 0.12)'
       : props.$tone === 'negative'
-        ? 'rgba(185, 28, 28, 0.12)'
-        : colors.subtleBg};
+      ? 'rgba(185, 28, 28, 0.12)'
+      : colors.subtleBg};
   font-weight: 700;
   font-size: ${fontSizes.sm};
 `
 
 export const ValueBadge = styled.span`
   display: grid;
+  grid-area: value;
   justify-self: end;
   padding: 0.45rem 0.8rem;
   border-radius: 0.75rem;
