@@ -25,15 +25,34 @@ export const fetchReleaseById = createAsyncThunk(
   async ({ releaseId, day }, { rejectWithValue }) => {
     const query = new URLSearchParams()
     if (day) query.set('day', day)
-    const response = await fetch(
+    const detailResponse = await fetch(
       buildApiUrl(`/api/releases/${releaseId}${
         query.toString() ? `?${query.toString()}` : ''
       }`)
     )
-    if (!response.ok) {
-      return rejectWithValue(`Request failed with status ${response.status}`)
+    const historyResponse = await fetch(
+      buildApiUrl(`/api/releases/${releaseId}/history`)
+    )
+
+    if (!detailResponse.ok) {
+      return rejectWithValue(
+        `Request failed with status ${detailResponse.status}`
+      )
     }
-    return response.json()
+    if (!historyResponse.ok) {
+      return rejectWithValue(
+        `History request failed with status ${historyResponse.status}`
+      )
+    }
+
+    const detail = await detailResponse.json()
+    const history = await historyResponse.json()
+
+    return {
+      ...detail,
+      releaseId: detail.releaseId ?? Number(releaseId),
+      statsHistory: history?.statsHistory || []
+    }
   }
 )
 
@@ -86,7 +105,7 @@ const releasesSlice = createSlice({
         state.detailError[id] = null
       })
       .addCase(fetchReleaseById.fulfilled, (state, action) => {
-        const id = action.payload.releaseId
+        const id = action.payload.releaseId || action.meta.arg.releaseId
         state.detailStatus[id] = 'succeeded'
         state.details[id] = action.payload
       })

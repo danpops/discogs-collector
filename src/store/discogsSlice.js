@@ -4,8 +4,31 @@ import { buildApiUrl } from '../lib/api'
 export const fetchDiscogsSnapshot = createAsyncThunk(
   'discogs/fetchSnapshot',
   async (_, { rejectWithValue }) => {
+    const snapshotResponse = await fetch(
+      buildApiUrl('/api/discogs/snapshot?top=10')
+    )
+    const topChangesResponse = await fetch(
+      buildApiUrl('/api/discogs/snapshot/top-changes?top=10')
+    )
+    if (!snapshotResponse.ok) {
+      const message = `Request failed with status ${snapshotResponse.status}`
+      return rejectWithValue(message)
+    }
+    if (!topChangesResponse.ok) {
+      const message = `Request failed with status ${topChangesResponse.status}`
+      return rejectWithValue(message)
+    }
+
+    const snapshot = await snapshotResponse.json()
+    const topChanges = await topChangesResponse.json()
+    return { ...snapshot, topChanges }
+  }
+)
+export const fetchDiscogsTopChanges = createAsyncThunk(
+  'discogs/fetchTopChanges',
+  async (_, { rejectWithValue }) => {
     const response = await fetch(
-      buildApiUrl('/api/discogs/snapshot?top=20')
+      buildApiUrl('/api/discogs/snapshot/top-changes?top=10')
     )
     if (!response.ok) {
       const message = `Request failed with status ${response.status}`
@@ -47,6 +70,12 @@ const createSnapshotTemplate = () => ({
     mostValuableArtist: { artist: null, value: null },
     highestAveragePriceArtist: { artist: null, average: null },
     mostCommonFormat: { format: null, count: null }
+  },
+  topChanges: {
+    day: null,
+    sinceDay: null,
+    limit: 0,
+    items: []
   }
 })
 
@@ -75,6 +104,18 @@ const discogsSlice = createSlice({
         state.snapshot = action.payload
       })
       .addCase(fetchDiscogsSnapshot.rejected, (state, action) => {
+        state.status = 'failed'
+        state.error = action.payload || action.error.message
+      })
+      .addCase(fetchDiscogsTopChanges.pending, state => {
+        state.status = 'loading'
+        state.error = null
+      })
+      .addCase(fetchDiscogsTopChanges.fulfilled, (state, action) => {
+        state.status = 'succeeded'
+        state.snapshot = action.payload
+      })
+      .addCase(fetchDiscogsTopChanges.rejected, (state, action) => {
         state.status = 'failed'
         state.error = action.payload || action.error.message
       })

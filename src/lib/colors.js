@@ -12,7 +12,9 @@ export const colors = {
   statusCompletedBg: '#E6F4EA',
   statusFailedBg: '#FDECEC',
   statusRunningBg: '#E8F0FE',
-  statusPendingBg: '#F8F8F8'
+  statusPendingBg: '#F8F8F8',
+  positive: '#15803d',
+  negative: '#b91c1c'
 }
 
 export default colors

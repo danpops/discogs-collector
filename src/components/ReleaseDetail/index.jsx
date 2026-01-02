@@ -3,6 +3,16 @@ import TracklistTable from '../TracklistTable'
 import GridPanel from '../GridPanel'
 import DefinitionGrid from '../DefinitionGrid'
 import GridList from '../GridList'
+import colors from '../../lib/colors'
+import {
+  Subheading,
+  Table,
+  TableCell,
+  TableHeadCell,
+  TableHeaderRow,
+  TableRow,
+  TableWrapper
+} from '../ui'
 import {
   AlbumArt,
   AlbumGrid,
@@ -10,6 +20,7 @@ import {
   AlbumTitle,
   RawPayload
 } from './styles'
+import { formatDelta } from '../../lib/helpers'
 
 function ReleaseDetail ({ detail }) {
   if (!detail) return null
@@ -47,10 +58,10 @@ function ReleaseDetail ({ detail }) {
       label: 'Styles',
       value: (discogs.styles || []).join(', ') || '—'
     },
-    { label: 'Rating Count', value: discogs.community.rating?.count },
+    { label: 'Rating Count', value: discogs?.community?.rating?.count },
     {
       label: 'Rating Average',
-      value: discogs.community.rating?.average
+      value: discogs.community?.rating?.average
     }
   ]
 
@@ -66,12 +77,13 @@ function ReleaseDetail ({ detail }) {
           </AlbumTitle>
         </AlbumHeading>
         <DefinitionGrid items={detailItems} />
+        <StatsHistoryTable statsHistory={detail.statsHistory} />
         <TracklistTable title={null} tracklist={discogs?.tracklist || []} />
         {discogs.notes && <RawPayload>{discogs.notes}</RawPayload>}
         <div>
           <GridList
             key='formats'
-            items={discogs?.formats}
+            items={discogs?.formats || []}
             getKey={(fmt, idx) => `${fmt.name || 'fmt'}-${idx}`}
             renderItem={format => <FormatItem format={format} />}
           />
@@ -97,6 +109,73 @@ function ReleaseDetail ({ detail }) {
   )
 }
 
+function StatsHistoryTable ({ statsHistory = [] }) {
+  if (!statsHistory.length) return null
+
+  const formatNumber = value =>
+    value === null || value === undefined ? '—' : Number(value).toLocaleString()
+
+  const formatPrice = value =>
+    value === null || value === undefined
+      ? '—'
+      : `$${Number(value).toLocaleString()}`
+
+  return (
+    <div>
+      <Subheading>Daily stats history</Subheading>
+      <TableWrapper>
+        <Table>
+          <thead>
+            <TableHeaderRow>
+              <TableHeadCell>Date</TableHeadCell>
+              <TableHeadCell>Have</TableHeadCell>
+              <TableHeadCell>Want</TableHeadCell>
+              <TableHeadCell>Lowest listing</TableHeadCell>
+              <TableHeadCell>For sale</TableHeadCell>
+              <TableHeadCell>Δ vs prior day</TableHeadCell>
+            </TableHeaderRow>
+          </thead>
+          <tbody>
+            {statsHistory.map((entry, idx) => {
+              const previous = idx > 0 ? statsHistory[idx - 1] : null
+              const hasCurrentLowest =
+                entry.lowestListing !== null &&
+                entry.lowestListing !== undefined
+              const hasPrevLowest =
+                previous &&
+                previous.lowestListing !== null &&
+                previous.lowestListing !== undefined
+              const delta =
+                hasCurrentLowest && hasPrevLowest
+                  ? entry.lowestListing - previous.lowestListing
+                  : null
+              const deltaColor =
+                delta > 0 ? colors.positive : delta < 0 ? colors.negative : null
+
+              return (
+                <TableRow key={entry.day}>
+                  <TableCell>{entry.day}</TableCell>
+                  <TableCell>{formatNumber(entry.haveCount)}</TableCell>
+                  <TableCell>{formatNumber(entry.wantCount)}</TableCell>
+                  <TableCell>{formatPrice(entry.lowestListing)}</TableCell>
+                  <TableCell>{formatNumber(entry.numForSale)}</TableCell>
+                  <TableCell
+                    style={
+                      deltaColor ? { color: deltaColor, fontWeight: 600 } : {}
+                    }
+                  >
+                    {formatDelta(delta)}
+                  </TableCell>
+                </TableRow>
+              )
+            })}
+          </tbody>
+        </Table>
+      </TableWrapper>
+    </div>
+  )
+}
+
 function FormatItem ({ format }) {
   return (
     <span>
@@ -108,13 +187,11 @@ function LabelItem ({ label }) {
   return (
     <>
       {label.name} {label.catno ? `(${label.catno})` : ''}{' '}
-      {label.resource_url
-        ? (
-          <a href={label.resource_url} target='_blank' rel='noreferrer'>
-            Link
-          </a>
-          )
-        : null}
+      {label.resource_url ? (
+        <a href={label.resource_url} target='_blank' rel='noreferrer'>
+          Link
+        </a>
+      ) : null}
     </>
   )
 }

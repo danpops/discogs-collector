@@ -16,10 +16,8 @@ import {
   ReleasesContainer,
   ViewMoreContainer
 } from './styles'
-
-function getChange (change) {
-  return `[${change.delta} ${change.direction}]`
-}
+import colors from '../../lib/colors'
+import { formatDelta } from '../../lib/helpers'
 
 function HomePageContent ({
   snapshot,
@@ -44,21 +42,21 @@ function HomePageContent ({
     },
     {
       label: 'Average Record Price',
-      value: `$${snapshot.summary?.averageRecordPrice} (CAD) ${getChange(
-        snapshot?.summary?.averageRecordPriceChange?.lastDay
-      )}`
+      value: `$${snapshot.summary?.averageRecordPrice} (${formatDelta(
+        snapshot?.summary?.averageRecordPriceChange?.lastDay.delta
+      )})`
     },
     {
       label: 'Median Record Price',
-      value: `$${snapshot.summary?.medianRecordPrice} (CAD) ${getChange(
-        snapshot?.summary?.medianRecordPriceChange?.lastDay
-      )}`
+      value: `$${snapshot.summary?.medianRecordPrice} (${formatDelta(
+        snapshot?.summary?.medianRecordPriceChange?.lastDay.delta
+      )})`
     },
     {
       label: 'Estimated Floor Value',
-      value: `$${snapshot.summary?.estimatedFloorValue} (CAD) ${getChange(
-        snapshot?.summary?.estimatedFloorValueChange?.lastDay
-      )}`
+      value: `$${snapshot.summary?.estimatedFloorValue} (${formatDelta(
+        snapshot?.summary?.estimatedFloorValueChange?.lastDay.delta
+      )})`
     }
   ]
   const collectionInsightItems = [
@@ -110,6 +108,38 @@ function HomePageContent ({
                 <InlineGrid $gap='0.75rem'>
                   <Subheading>Collection Insights</Subheading>
                   <DefinitionGrid items={collectionInsightItems} />
+                </InlineGrid>
+                <InlineGrid $gap='0.75rem'>
+                  <Subheading>Top Changes</Subheading>
+                  <GridList
+                    ordered
+                    items={snapshot.topChanges?.items || []}
+                    getKey={item => item.releaseId}
+                    renderItem={(item, idx) => {
+                      const deltaColor =
+                        item.delta > 0
+                          ? colors.positive
+                          : item.delta < 0
+                          ? colors.negative
+                          : null
+                      return (
+                        <>
+                          <Link to={`/releases/${item.releaseId}`}>
+                            #{idx + 1} {item.artist} - {item.title}
+                          </Link>{' - '}
+                          <span
+                            style={
+                              deltaColor
+                                ? { color: deltaColor, fontWeight: 600 }
+                                : {}
+                            }
+                          >
+                            {formatDelta(item.delta)}
+                          </span>
+                        </>
+                      )
+                    }}
+                  />
                 </InlineGrid>
                 <InlineGrid $gap='0.75rem'>
                   <Subheading>Top Valuable</Subheading>
