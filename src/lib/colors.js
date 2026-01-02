@@ -6,6 +6,7 @@ export const colors = {
   subtleBg: '#F8F8F8',
   altRowBg: '#FAFAFA',
   codeBg: '#F7F7F7',
+  text: '#1F1F1F',
   textMuted: '#555555',
   link: '#1D4ED8',
   statusCompletedBg: '#E6F4EA',

@@ -1,6 +1,5 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
-
-const API_BASE = 'http://localhost:8080'
+import { buildApiUrl } from '../lib/api'
 
 export const fetchReleases = createAsyncThunk(
   'releases/fetchList',
@@ -11,7 +10,9 @@ export const fetchReleases = createAsyncThunk(
     if (search) query.set('search', search)
     if (day) query.set('day', day)
 
-    const response = await fetch(`${API_BASE}/api/releases?${query.toString()}`)
+    const response = await fetch(
+      buildApiUrl(`/api/releases?${query.toString()}`)
+    )
     if (!response.ok) {
       return rejectWithValue(`Request failed with status ${response.status}`)
     }
@@ -25,9 +26,9 @@ export const fetchReleaseById = createAsyncThunk(
     const query = new URLSearchParams()
     if (day) query.set('day', day)
     const response = await fetch(
-      `${API_BASE}/api/releases/${releaseId}${
+      buildApiUrl(`/api/releases/${releaseId}${
         query.toString() ? `?${query.toString()}` : ''
-      }`
+      }`)
     )
     if (!response.ok) {
       return rejectWithValue(`Request failed with status ${response.status}`)

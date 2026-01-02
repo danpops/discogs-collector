@@ -1,9 +1,12 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
+import { buildApiUrl } from '../lib/api'
 
 export const fetchDiscogsSnapshot = createAsyncThunk(
   'discogs/fetchSnapshot',
   async (_, { rejectWithValue }) => {
-    const response = await fetch('http://localhost:8080/api/discogs/snapshot?top=20')
+    const response = await fetch(
+      buildApiUrl('/api/discogs/snapshot?top=20')
+    )
     if (!response.ok) {
       const message = `Request failed with status ${response.status}`
       return rejectWithValue(message)
@@ -64,7 +67,6 @@ const discogsSlice = createSlice({
       })
       .addCase(fetchDiscogsSnapshot.rejected, (state, action) => {
         state.status = 'failed'
-        console.log('🚀 ~  action.error:', action.error)
         state.error = action.payload || action.error.message
       })
   }

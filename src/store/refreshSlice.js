@@ -1,6 +1,5 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
-
-const API_BASE = 'http://localhost:8080'
+import { buildApiUrl } from '../lib/api'
 
 const parseJson = async response => {
   try {
@@ -8,11 +7,6 @@ const parseJson = async response => {
   } catch (error) {
     return null
   }
-}
-
-const buildUrl = statusUrl => {
-  if (!statusUrl) return null
-  return statusUrl.startsWith('http') ? statusUrl : `${API_BASE}${statusUrl}`
 }
 
 export const startRefresh = createAsyncThunk(
@@ -23,7 +17,7 @@ export const startRefresh = createAsyncThunk(
       if (params.day) body.day = params.day
       if (params.force !== undefined) body.force = params.force
 
-      const response = await fetch(`${API_BASE}/api/discogs/refresh`, {
+      const response = await fetch(buildApiUrl('/api/discogs/refresh'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: Object.keys(body).length ? JSON.stringify(body) : undefined
@@ -56,8 +50,9 @@ export const fetchRefreshStatus = createAsyncThunk(
     }
 
     try {
-      const targetUrl =
-        buildUrl(statusUrl) || `${API_BASE}/api/discogs/refresh/${jobId}`
+      const targetUrl = buildApiUrl(
+        statusUrl || `/api/discogs/refresh/${jobId}`
+      )
 
       const response = await fetch(targetUrl)
       if (!response.ok) {
@@ -81,9 +76,11 @@ export const fetchRefreshOverview = createAsyncThunk(
       const query = new URLSearchParams()
       if (limit) query.set('limit', limit)
       const response = await fetch(
-        `${API_BASE}/api/discogs/refresh${
-          query.toString() ? `?${query.toString()}` : ''
-        }`
+        buildApiUrl(
+          `/api/discogs/refresh${
+            query.toString() ? `?${query.toString()}` : ''
+          }`
+        )
       )
 
       if (!response.ok) {

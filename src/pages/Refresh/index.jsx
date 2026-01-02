@@ -16,6 +16,8 @@ import {
   startRefresh
 } from '../../store/refreshSlice'
 
+const isJobFinished = status => status === 'completed' || status === 'failed'
+
 function RefreshPage () {
   const dispatch = useDispatch()
   const [day, setDay] = useState('')
@@ -55,9 +57,8 @@ function RefreshPage () {
 
     const poll = () =>
       dispatch(fetchRefreshStatus({ jobId: activeJobId, statusUrl }))
-    const isFinished = activeStatus === 'completed' || activeStatus === 'failed'
 
-    if (isFinished) {
+    if (isJobFinished(activeStatus)) {
       poll()
       return undefined
     }
@@ -69,8 +70,7 @@ function RefreshPage () {
 
   useEffect(() => {
     if (!activeJobId) return
-    const isFinished = activeStatus === 'completed' || activeStatus === 'failed'
-    if (isFinished && lastCompletedId !== activeJobId) {
+    if (isJobFinished(activeStatus) && lastCompletedId !== activeJobId) {
       dispatch(fetchRefreshOverview({ limit: 8 }))
       setLastCompletedId(activeJobId)
     }

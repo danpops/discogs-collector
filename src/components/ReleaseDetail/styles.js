@@ -20,18 +20,6 @@ export const RawPayload = styled.pre`
   margin: 0;
 `
 
-export const InfoGrid = styled.div`
-  display: grid;
-  gap: 0.75rem;
-  grid-template-rows: auto 1fr;
-  align-items: start;
-  width: 100%;
-  min-width: 0;
-
-  @media (max-width: 48rem) {
-    grid-template-columns: 1fr;
-  }
-`
 export const AlbumGrid = styled.div`
   display: grid;
   grid-template-rows: repeat(auto-fit, minmax(0, 1fr));
