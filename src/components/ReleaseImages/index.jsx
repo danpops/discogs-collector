@@ -2,7 +2,7 @@ import { Container } from '../Layout'
 import { Subheading } from '../ui'
 import { ImagesList, ImageItem, ImagePreview } from './styles'
 
-function ReleaseImages ({ images = [], title = 'Images' }) {
+export default function ReleaseImages ({ images = [], title = 'Images' }) {
   if (!images.length) return null
 
   return (
@@ -18,5 +18,3 @@ function ReleaseImages ({ images = [], title = 'Images' }) {
     </Container>
   )
 }
-
-export default ReleaseImages

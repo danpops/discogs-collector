@@ -14,6 +14,12 @@ import {
   selectRefreshStatusUrl,
   startRefresh
 } from '../store/refreshSlice'
+import {
+  buildActiveJobMeta,
+  buildLogEntries,
+  buildRecentJobs,
+  formatOverviewStats
+} from '../lib/refreshViewModel'
 
 const isJobFinished = status => status === 'completed' || status === 'failed'
 
@@ -85,11 +91,15 @@ export default function useRefresh () {
     )
   }
 
+  const logEntries = buildLogEntries(activeJob)
+  const recentJobs = buildRecentJobs(overview)
+  const overviewCount = formatOverviewStats(overview)
+  const activeJobMeta = buildActiveJobMeta(activeJob, statusUrl)
+
   return {
     day,
     force,
     activeJob,
-    statusUrl,
     lastMessage,
     startStatus,
     startError,
@@ -97,6 +107,11 @@ export default function useRefresh () {
     overview,
     overviewStatus,
     overviewError,
+    overviewCount,
+    statusUrl,
+    logEntries,
+    recentJobs,
+    activeJobMeta,
     handleSubmit,
     setDay,
     setForce

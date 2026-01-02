@@ -8,7 +8,7 @@ import {
   Title
 } from '../Layout'
 
-function ReleasePageContent ({ releaseId, status, error, detail }) {
+export default function ReleasePageContent ({ releaseId, status, error, detail }) {
   return (
     <PageShell>
       <PageWrapper>
@@ -25,5 +25,3 @@ function ReleasePageContent ({ releaseId, status, error, detail }) {
     </PageShell>
   )
 }
-
-export default ReleasePageContent

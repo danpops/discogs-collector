@@ -1,52 +1,42 @@
-import { useEffect } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import {
-  fetchDiscogsSnapshot,
-  selectDiscogsSnapshot,
-  selectDiscogsStatus,
-  selectDiscogsError
-} from '../../store/discogsSlice'
-import {
-  fetchReleases,
-  selectReleaseListItems,
-  selectReleaseList,
-  selectReleaseListStatus,
-  selectReleaseListError
-} from '../../store/releasesSlice'
 import HomePageContent from '../../components/HomePage'
+import useHomePage from '../../hooks/useHomePage'
 
 function HomePage () {
-  const dispatch = useDispatch()
-  const snapshot = useSelector(selectDiscogsSnapshot)
-  const snapshotStatus = useSelector(selectDiscogsStatus)
-  const snapshotError = useSelector(selectDiscogsError)
-  const releases = useSelector(selectReleaseListItems)
-  const releaseListMeta = useSelector(selectReleaseList)
-  const releaseStatus = useSelector(selectReleaseListStatus)
-  const releaseError = useSelector(selectReleaseListError)
-  const hasMore = (releaseListMeta.total || 0) > (releases.length || 0)
-  const releasePage = releaseListMeta.page || 1
-
-  useEffect(() => {
-    dispatch(fetchDiscogsSnapshot())
-    dispatch(fetchReleases({ page: 1 }))
-  }, [dispatch])
-
-  const handleLoadMore = () => {
-    dispatch(fetchReleases({ page: releasePage + 1 }))
-  }
+  const {
+    title,
+    snapshotDate,
+    snapshotStatus,
+    snapshotError,
+    summaryItems,
+    collectionInsightItems,
+    topChangeItems,
+    topValuableItems,
+    topValuableTotal,
+    releaseMeta,
+    releaseItems,
+    releaseStatus,
+    releaseError,
+    hasMore,
+    onLoadMore
+  } = useHomePage()
 
   return (
     <HomePageContent
-      snapshot={snapshot}
+      title={title}
+      snapshotDate={snapshotDate}
       snapshotStatus={snapshotStatus}
       snapshotError={snapshotError}
-      releases={releases}
-      releaseListMeta={releaseListMeta}
+      summaryItems={summaryItems}
+      collectionInsightItems={collectionInsightItems}
+      topChangeItems={topChangeItems}
+      topValuableItems={topValuableItems}
+      topValuableTotal={topValuableTotal}
+      releaseItems={releaseItems}
+      releaseMeta={releaseMeta}
       releaseStatus={releaseStatus}
       releaseError={releaseError}
       hasMore={hasMore}
-      onLoadMore={handleLoadMore}
+      onLoadMore={onLoadMore}
     />
   )
 }

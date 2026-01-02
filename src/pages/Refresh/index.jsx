@@ -11,9 +11,12 @@ function RefreshPage () {
     startStatus,
     startError,
     jobError,
-    overview,
     overviewStatus,
     overviewError,
+    overviewCount,
+    logEntries,
+    recentJobs,
+    activeJobMeta,
     handleSubmit,
     setDay,
     setForce
@@ -29,9 +32,12 @@ function RefreshPage () {
       startStatus={startStatus}
       startError={startError}
       jobError={jobError}
-      overview={overview}
       overviewStatus={overviewStatus}
       overviewError={overviewError}
+      overviewCount={overviewCount}
+      logEntries={logEntries}
+      recentJobs={recentJobs}
+      activeJobMeta={activeJobMeta}
       onSubmit={handleSubmit}
       onDayChange={setDay}
       onForceChange={setForce}

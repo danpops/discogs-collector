@@ -9,7 +9,10 @@ import {
   TableWrapper
 } from '../ui'
 
-function TracklistTable ({ tracklist = [], title = 'Tracklist' }) {
+export default function TracklistTable ({
+  tracklist = [],
+  title = 'Tracklist'
+}) {
   if (!tracklist.length) return null
 
   return (
@@ -40,5 +43,3 @@ function TracklistTable ({ tracklist = [], title = 'Tracklist' }) {
     </Container>
   )
 }
-
-export default TracklistTable

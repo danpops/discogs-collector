@@ -8,7 +8,7 @@ export const fetchDiscogsSnapshot = createAsyncThunk(
       buildApiUrl('/api/discogs/snapshot?top=10')
     )
     const topChangesResponse = await fetch(
-      buildApiUrl('/api/discogs/snapshot/top-changes?top=10')
+      buildApiUrl('/api/discogs/snapshot/top-changes?top=25')
     )
     if (!snapshotResponse.ok) {
       const message = `Request failed with status ${snapshotResponse.status}`
