@@ -63,7 +63,7 @@ export const buildTopChangeItems = topChanges =>
     return {
       id: item.releaseId,
       href: `/releases/${item.releaseId}`,
-      label: `#${idx + 1} ${item.artist} - ${item.title}`,
+      label: `${item.artist} - ${item.title}`,
       deltaText: formatDelta(item.delta),
       deltaStyle: deltaColor ? { color: deltaColor, fontWeight: 600 } : {}
     }
@@ -72,7 +72,7 @@ export const buildTopValuableItems = topValuable =>
   (topValuable?.items || []).map(item => ({
     id: item.releaseId,
     href: `/releases/${item.releaseId}`,
-    label: `#${item.rank} ${item.artist} - ${item.title}`,
+    label: `${item.artist} - ${item.title}`,
     year: item.year,
     format: item.format?.name,
     value: formatPrice(item.value)

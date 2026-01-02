@@ -1,8 +1,37 @@
-import { Link } from 'react-router-dom'
-import DefinitionGrid from '../DefinitionGrid'
+import colors from '../../lib/colors'
+import { formatPrice } from '../../lib/helpers'
 import GridList from '../GridList'
 import GridPanel from '../GridPanel'
-import { InlineGrid, MetaText, Stack, Subheading } from '../ui'
+import {
+  DeltaBadge,
+  InsightCard,
+  InsightGrid,
+  InsightLabel,
+  InsightValue,
+  ItemDetails,
+  ItemTitle,
+  ListGrid,
+  ListReset,
+  ListSection,
+  MetaBadge,
+  MetaChip,
+  MetaLabel,
+  MetaRow,
+  RankBadge,
+  RankedItem,
+  Section,
+  SectionHeader,
+  SectionHint,
+  SectionTitle,
+  SnapshotContent,
+  SnapshotMeta,
+  StatCard,
+  StatLabel,
+  StatValue,
+  SummaryGrid,
+  TotalValue,
+  ValueBadge
+} from './styles'
 
 export default function SnapshotPanel ({
   snapshotStatus,
@@ -14,62 +43,124 @@ export default function SnapshotPanel ({
   topValuableItems,
   topValuableTotal
 }) {
+  const hasSnapshot = summaryItems?.length || collectionInsightItems?.length
+
   return (
     <GridPanel>
       {snapshotStatus === 'loading' && <p>Loading snapshot...</p>}
       {snapshotStatus === 'failed' && <p>Error: {snapshotError}</p>}
 
-      {(summaryItems?.length || collectionInsightItems?.length) && (
-        <Stack>
-          <MetaText as='p'>Date: {snapshotDate}</MetaText>
-          <InlineGrid>
-            <Subheading>Summary</Subheading>
-            <DefinitionGrid items={summaryItems} />
-          </InlineGrid>
-          <InlineGrid $gap='0.75rem'>
-            <Subheading>Collection Insights</Subheading>
-            <DefinitionGrid items={collectionInsightItems} />
-          </InlineGrid>
-          <InlineGrid $gap='0.75rem'>
-            <Subheading>Top Changes</Subheading>
-            <GridList
-              ordered
-              items={topChangeItems}
-              getKey={item => item.id}
-              renderItem={item => <TopChangeItem item={item} />}
-            />
-          </InlineGrid>
-          <InlineGrid $gap='0.75rem'>
-            <Subheading>Top Valuable</Subheading>
-            {topValuableTotal ? (
-              <MetaText as='p'>Total Value: {topValuableTotal}</MetaText>
-            ) : null}
-            <GridList
-              ordered
-              items={topValuableItems}
-              getKey={item => item.id}
-              renderItem={item => <TopValueableItem item={item} />}
-            />
-          </InlineGrid>
-        </Stack>
+      {hasSnapshot && (
+        <SnapshotContent>
+          <SnapshotMeta>
+            <MetaLabel>Snapshot Date</MetaLabel>
+            <MetaBadge>{snapshotDate}</MetaBadge>
+          </SnapshotMeta>
+
+          <Section>
+            <SectionHeader>
+              <SectionTitle>Summary</SectionTitle>
+              <SectionHint>At-a-glance collection health</SectionHint>
+            </SectionHeader>
+            <SummaryGrid>
+              {summaryItems.map(({ label, value }, idx) => (
+                <StatCard key={`${label}-${idx}`}>
+                  <StatLabel>{label}</StatLabel>
+                  <StatValue>{value ?? '—'}</StatValue>
+                </StatCard>
+              ))}
+            </SummaryGrid>
+          </Section>
+
+          <Section>
+            <SectionHeader>
+              <SectionTitle>Collection Insights</SectionTitle>
+              <SectionHint>Leading artists and formats</SectionHint>
+            </SectionHeader>
+            <InsightGrid>
+              {collectionInsightItems.map(({ label, value }, idx) => (
+                <InsightCard key={`${label}-${idx}`}>
+                  <InsightLabel>{label}</InsightLabel>
+                  <InsightValue>{value ?? '—'}</InsightValue>
+                </InsightCard>
+              ))}
+            </InsightGrid>
+          </Section>
+
+          <ListGrid>
+            <ListSection>
+              <SectionHeader>
+                <SectionTitle>Top Changes</SectionTitle>
+                <SectionHint>Biggest moves since yesterday</SectionHint>
+              </SectionHeader>
+              <ListReset>
+                <GridList
+                  ordered
+                  items={topChangeItems}
+                  getKey={item => item.id}
+                  renderItem={(item, index) => (
+                    <TopChangeItem item={item} index={index} />
+                  )}
+                />
+              </ListReset>
+            </ListSection>
+
+            <ListSection>
+              <SectionHeader>
+                <SectionTitle>Top Valuable</SectionTitle>
+                {topValuableTotal ? (
+                  <TotalValue>Total Value: {formatPrice(topValuableTotal)}</TotalValue>
+                ) : null}
+              </SectionHeader>
+              <ListReset>
+                <GridList
+                  ordered
+                  items={topValuableItems}
+                  getKey={item => item.id}
+                  renderItem={(item, index) => (
+                    <TopValueableItem item={item} index={index} />
+                  )}
+                />
+              </ListReset>
+            </ListSection>
+          </ListGrid>
+        </SnapshotContent>
       )}
     </GridPanel>
   )
 }
-function TopChangeItem ({ item }) {
+function TopChangeItem ({ item, index }) {
+  const tone =
+    item?.deltaStyle?.color === colors.positive
+      ? 'positive'
+      : item?.deltaStyle?.color === colors.negative
+        ? 'negative'
+        : 'neutral'
+
   return (
-    <>
-      <Link to={item.href}>{item.label}</Link>
-      {' - '}
-      <span style={item.deltaStyle}>{item.deltaText}</span>
-    </>
+    <RankedItem>
+      <RankBadge aria-hidden='true'>{index + 1}</RankBadge>
+      <ItemDetails>
+        <ItemTitle to={item.href}>{item.label}</ItemTitle>
+      </ItemDetails>
+      <DeltaBadge $tone={tone} style={item.deltaStyle}>
+        {item.deltaText}
+      </DeltaBadge>
+    </RankedItem>
   )
 }
-function TopValueableItem ({ item }) {
+function TopValueableItem ({ item, index }) {
   return (
-    <>
-      <Link to={item.href}>{item.label}</Link> ({item.year}) - {item.format} -
-      Value: ${item.value} (CAD)
-    </>
+    <RankedItem>
+      <RankBadge aria-hidden='true'>{index + 1}</RankBadge>
+      <ItemDetails>
+        <ItemTitle to={item.href}>{item.label}</ItemTitle>
+        <MetaRow>
+          <MetaChip>{item.year}</MetaChip>
+          <MetaChip>{item.format}</MetaChip>
+        </MetaRow>
+      </ItemDetails>
+      <ValueBadge>Value: {item.value} (CAD)</ValueBadge>
+    </RankedItem>
   )
 }
