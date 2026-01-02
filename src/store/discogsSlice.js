@@ -17,14 +17,26 @@ export const fetchDiscogsSnapshot = createAsyncThunk(
   }
 )
 
-const snapshotTemplate = {
+const createMetricChange = () => ({
+  lastDay: { day: null, delta: null, direction: null, previousValue: null },
+  lastWeek: { day: null, delta: null, direction: null, previousValue: null },
+  lastMonth: { day: null, delta: null, direction: null, previousValue: null },
+  lastYear: { day: null, delta: null, direction: null, previousValue: null }
+})
+
+const createSnapshotTemplate = () => ({
   title: 'Discogs Collection Snapshot',
   date: null,
   summary: {
     totalRecordsOwned: null,
+    totalRecordsOwnedChange: createMetricChange(),
     averageRecordPrice: null,
+    averageRecordPriceChange: createMetricChange(),
     medianRecordPrice: null,
-    estimatedFloorValue: null
+    medianRecordPriceChange: createMetricChange(),
+    estimatedFloorValue: null,
+    estimatedFloorValueChange: createMetricChange(),
+    comparisonEarliestDay: null
   },
   topValuable: {
     totalValue: null,
@@ -36,13 +48,10 @@ const snapshotTemplate = {
     highestAveragePriceArtist: { artist: null, average: null },
     mostCommonFormat: { format: null, count: null }
   }
-}
+})
 
 const createInitialState = () => ({
-  snapshot:
-    typeof structuredClone === 'function'
-      ? structuredClone(snapshotTemplate)
-      : JSON.parse(JSON.stringify(snapshotTemplate)),
+  snapshot: createSnapshotTemplate(),
   status: 'idle',
   error: null
 })

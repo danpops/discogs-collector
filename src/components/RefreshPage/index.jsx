@@ -154,13 +154,11 @@ function RefreshStartPanel ({
 
       {startError ? <StatusText>Error: {startError}</StatusText> : null}
       {lastMessage ? <StatusText>Response: {lastMessage}</StatusText> : null}
-      {statusUrl
-        ? (
-          <StatusText>
-            Status URL: <code>{statusUrl}</code>
-          </StatusText>
-          )
-        : null}
+      {statusUrl ? (
+        <StatusText>
+          Status URL: <code>{statusUrl}</code>
+        </StatusText>
+      ) : null}
     </GridPanel>
   )
 }
@@ -168,54 +166,50 @@ function RefreshStartPanel ({
 function RecentJobsPanel ({ recentJobs, overviewStatus, overviewError }) {
   return (
     <GridPanel title='Recent jobs' meta='GET /api/discogs/refresh'>
-      {overviewStatus === 'loading'
-        ? (
-          <StatusText>Loading jobs…</StatusText>
-          )
-        : null}
+      {overviewStatus === 'loading' ? (
+        <StatusText>Loading jobs…</StatusText>
+      ) : null}
       {overviewError ? <StatusText>Error: {overviewError}</StatusText> : null}
 
-      {recentJobs.length
-        ? (
-          <GridList
-            items={recentJobs.slice(0, 2)}
-            getKey={job => job.id}
-            renderItem={job => {
-              const progressText = getJobProgressText(job)
-              return (
-                <Stack $gap='0.35rem'>
-                  <ActionsRow>
-                    <Badge $status={job.status}>{job.status}</Badge>
-                    <MetaText>ID: {job.id}</MetaText>
-                    {progressText ? <MetaText>{progressText}</MetaText> : null}
-                    {job.options?.day && (
-                      <MetaText>Day: {job.options.day}</MetaText>
-                    )}
-                    {job.options && (
-                      <MetaText>
-                        Force: {job.options.force ? 'true' : 'false'}
-                      </MetaText>
-                    )}
-                  </ActionsRow>
-                  <MetaText as='p'>
-                    Created: {job.createdAt || '—'} | Started:{' '}
-                    {job.startedAt || '—'} | Completed: {job.completedAt || '—'}
-                  </MetaText>
-                  {job.summary && (
-                    <MetaText as='p'>
-                      Summary — total: {job.summary.total} | updated:{' '}
-                      {job.summary.updated} | skipped: {job.summary.skipped} |
-                      errors: {job.summary.errors}
+      {recentJobs.length ? (
+        <GridList
+          items={recentJobs.slice(0, 2)}
+          getKey={job => job.id}
+          renderItem={job => {
+            const progressText = getJobProgressText(job)
+            return (
+              <Stack $gap='0.35rem'>
+                <ActionsRow>
+                  <Badge $status={job.status}>{job.status}</Badge>
+                  <MetaText>ID: {job.id}</MetaText>
+                  {progressText ? <MetaText>{progressText}</MetaText> : null}
+                  {job.options?.day && (
+                    <MetaText>Day: {job.options.day}</MetaText>
+                  )}
+                  {job.options && (
+                    <MetaText>
+                      Force: {job.options.force ? 'true' : 'false'}
                     </MetaText>
                   )}
-                </Stack>
-              )
-            }}
-          />
-          )
-        : (
-          <StatusText>No jobs found yet.</StatusText>
-          )}
+                </ActionsRow>
+                <MetaText as='p'>
+                  Created: {job.createdAt || '—'} | Started:{' '}
+                  {job.startedAt || '—'} | Completed: {job.completedAt || '—'}
+                </MetaText>
+                {job.summary && (
+                  <MetaText as='p'>
+                    Summary — total: {job.summary.total} | updated:{' '}
+                    {job.summary.updated} | skipped: {job.summary.skipped} |
+                    errors: {job.summary.errors}
+                  </MetaText>
+                )}
+              </Stack>
+            )
+          }}
+        />
+      ) : (
+        <StatusText>No jobs found yet.</StatusText>
+      )}
     </GridPanel>
   )
 }
@@ -230,27 +224,6 @@ function ActiveJobPanel ({
   statusUrl,
   jobError
 }) {
-  const activeJobItems = [
-    {
-      label: 'Options',
-      value: `Day: ${activeJob.options?.day || 'latest'} | Force: ${
-        activeJob.options?.force ? 'true' : 'false'
-      }`
-    },
-    { label: 'Progress', value: progressLabel },
-    {
-      label: 'Last release',
-      value: activeJob.lastReleaseId || activeJob.lastEvent?.releaseId || '—'
-    },
-    {
-      label: 'Last event',
-      value: activeJob.lastEvent?.status || activeJob.lastEvent?.error || '—'
-    },
-    {
-      label: 'Status URL',
-      value: statusUrl ? <code>{statusUrl}</code> : '—'
-    }
-  ]
   return (
     <GridPanel
       title='Active job'
@@ -258,44 +231,70 @@ function ActiveJobPanel ({
     >
       {jobError ? <StatusText>Error: {jobError}</StatusText> : null}
 
-      {activeJob
-        ? (
-          <Stack $gap='0.5rem'>
-            <ActionsRow>
-              <Badge $status={activeStatus}>{activeStatus}</Badge>
-              <MetaText>Created: {activeJob.createdAt || '—'}</MetaText>
-              <MetaText>Started: {activeJob.startedAt || '—'}</MetaText>
-              <MetaText>Completed: {activeJob.completedAt || '—'}</MetaText>
-            </ActionsRow>
-            <DefinitionGrid items={activeJobItems} />
-            {computedPercent !== null && (
-              <Stack $gap='0.35rem'>
-                <Subheading>Progress</Subheading>
-                <ProgressBar percent={computedPercent} />
-                <MetaText>Percent: {computedPercent}%</MetaText>
-              </Stack>
-            )}
-            {summaryItems.length && (
-              <>
-                <Divider />
-                <Subheading>Summary</Subheading>
-                <DefinitionGrid items={summaryItems} />
-              </>
-            )}
-
-            {activeJob.error?.message && (
-              <StatusText>
-                Error: {activeJob.error.message}
-                {activeJob.error.stack ? ` (${activeJob.error.stack})` : ''}
-              </StatusText>
-            )}
-          </Stack>
-          )
-        : (
-          <StatusText>
-            No active refresh. Start a job to see progress here.
-          </StatusText>
+      {activeJob ? (
+        <Stack $gap='0.5rem'>
+          <ActionsRow>
+            <Badge $status={activeStatus}>{activeStatus}</Badge>
+            <MetaText>Created: {activeJob.createdAt || '—'}</MetaText>
+            <MetaText>Started: {activeJob.startedAt || '—'}</MetaText>
+            <MetaText>Completed: {activeJob.completedAt || '—'}</MetaText>
+          </ActionsRow>
+          <DefinitionGrid
+            items={[
+              {
+                label: 'Options',
+                value: `Day: ${activeJob.options?.day || 'latest'} | Force: ${
+                  activeJob.options?.force ? 'true' : 'false'
+                }`
+              },
+              { label: 'Progress', value: progressLabel },
+              {
+                label: 'Last release',
+                value:
+                  activeJob.lastReleaseId ||
+                  activeJob.lastEvent?.releaseId ||
+                  '—'
+              },
+              {
+                label: 'Last event',
+                value:
+                  activeJob.lastEvent?.status ||
+                  activeJob.lastEvent?.error ||
+                  '—'
+              },
+              {
+                label: 'Status URL',
+                value: statusUrl ? <code>{statusUrl}</code> : '—'
+              }
+            ]}
+          />
+          {computedPercent !== null && (
+            <Stack $gap='0.35rem'>
+              <Subheading>Progress</Subheading>
+              <ProgressBar percent={computedPercent} />
+              <MetaText>Percent: {computedPercent}%</MetaText>
+            </Stack>
           )}
+          {summaryItems.length && (
+            <>
+              <Divider />
+              <Subheading>Summary</Subheading>
+              <DefinitionGrid items={summaryItems} />
+            </>
+          )}
+
+          {activeJob.error?.message && (
+            <StatusText>
+              Error: {activeJob.error.message}
+              {activeJob.error.stack ? ` (${activeJob.error.stack})` : ''}
+            </StatusText>
+          )}
+        </Stack>
+      ) : (
+        <StatusText>
+          No active refresh. Start a job to see progress here.
+        </StatusText>
+      )}
     </GridPanel>
   )
 }
@@ -318,13 +317,11 @@ function JobLogPanel ({ activeJobId, activeJob, logEntries }) {
         <TableCell>{entry.timestamp || '—'}</TableCell>
         <TableCell>{idx}</TableCell>
         <TableCell>
-          {entry.status
-            ? (
-              <Badge $status={entry.status}>{statusText}</Badge>
-              )
-            : (
-                '—'
-              )}
+          {entry.status ? (
+            <Badge $status={entry.status}>{statusText}</Badge>
+          ) : (
+            '—'
+          )}
         </TableCell>
         <TableCell>{message}</TableCell>
       </TableRow>
@@ -339,33 +336,29 @@ function JobLogPanel ({ activeJobId, activeJob, logEntries }) {
       }
     >
       <LogPanelContent>
-        {activeJob
-          ? (
-              logEntries.length
-                ? (
-                  <TableWrapper>
-                    <Table>
-                      <thead>
-                        <TableHeaderRow>
-                          <TableHeadCell $sticky>Time</TableHeadCell>
-                          <TableHeadCell $sticky>Index</TableHeadCell>
-                          <TableHeadCell $sticky>Status</TableHeadCell>
-                          <TableHeadCell $sticky>Detail</TableHeadCell>
-                        </TableHeaderRow>
-                      </thead>
-                      <tbody>
-                        {logEntries.map((entry, index) => renderLogRow(entry, index))}
-                      </tbody>
-                    </Table>
-                  </TableWrapper>
-                  )
-                : (
-                  <StatusText>No log entries yet.</StatusText>
-                  )
-            )
-          : (
-            <StatusText>Start a refresh to stream log entries.</StatusText>
-            )}
+        {activeJob ? (
+          logEntries.length ? (
+            <TableWrapper>
+              <Table>
+                <thead>
+                  <TableHeaderRow>
+                    <TableHeadCell $sticky>Time</TableHeadCell>
+                    <TableHeadCell $sticky>Index</TableHeadCell>
+                    <TableHeadCell $sticky>Status</TableHeadCell>
+                    <TableHeadCell $sticky>Detail</TableHeadCell>
+                  </TableHeaderRow>
+                </thead>
+                <tbody>
+                  {logEntries.map((entry, index) => renderLogRow(entry, index))}
+                </tbody>
+              </Table>
+            </TableWrapper>
+          ) : (
+            <StatusText>No log entries yet.</StatusText>
+          )
+        ) : (
+          <StatusText>Start a refresh to stream log entries.</StatusText>
+        )}
       </LogPanelContent>
     </GridPanel>
   )
