@@ -17,6 +17,10 @@ import {
   ViewMoreContainer
 } from './styles'
 
+function getChange (change) {
+  return `[${change.delta} ${change.direction}]`
+}
+
 function HomePageContent ({
   snapshot,
   snapshotStatus,
@@ -40,15 +44,21 @@ function HomePageContent ({
     },
     {
       label: 'Average Record Price',
-      value: `$${snapshot.summary?.averageRecordPrice} (CAD)`
+      value: `$${snapshot.summary?.averageRecordPrice} (CAD) ${getChange(
+        snapshot?.summary?.averageRecordPriceChange?.lastDay
+      )}`
     },
     {
       label: 'Median Record Price',
-      value: `$${snapshot.summary?.medianRecordPrice} (CAD)`
+      value: `$${snapshot.summary?.medianRecordPrice} (CAD) ${getChange(
+        snapshot?.summary?.medianRecordPriceChange?.lastDay
+      )}`
     },
     {
       label: 'Estimated Floor Value',
-      value: `$${snapshot.summary?.estimatedFloorValue} (CAD)`
+      value: `$${snapshot.summary?.estimatedFloorValue} (CAD) ${getChange(
+        snapshot?.summary?.estimatedFloorValueChange?.lastDay
+      )}`
     }
   ]
   const collectionInsightItems = [
@@ -103,13 +113,11 @@ function HomePageContent ({
                 </InlineGrid>
                 <InlineGrid $gap='0.75rem'>
                   <Subheading>Top Valuable</Subheading>
-                  {snapshot.topValuable?.totalValue
-                    ? (
-                      <MetaText as='p'>
-                        Total Value: {snapshot.topValuable.totalValue}
-                      </MetaText>
-                      )
-                    : null}
+                  {snapshot.topValuable?.totalValue ? (
+                    <MetaText as='p'>
+                      Total Value: {snapshot.topValuable.totalValue}
+                    </MetaText>
+                  ) : null}
                   <GridList
                     ordered
                     items={snapshot.topValuable?.items || []}
