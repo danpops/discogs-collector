@@ -1,12 +1,11 @@
-import { Container } from '../Layout'
 import { Subheading } from '../ui'
-import { ImagesList, ImageItem, ImagePreview } from './styles'
+import { ImagesList, ImageItem, ImagePreview, ImagesSection } from './styles'
 
 export default function ReleaseImages ({ images = [], title = 'Images' }) {
   if (!images.length) return null
 
   return (
-    <Container>
+    <ImagesSection>
       {title ? <Subheading as='h3'>{title}</Subheading> : null}
       <ImagesList>
         {images.map((img, idx) => (
@@ -15,6 +14,6 @@ export default function ReleaseImages ({ images = [], title = 'Images' }) {
           </ImageItem>
         ))}
       </ImagesList>
-    </Container>
+    </ImagesSection>
   )
 }

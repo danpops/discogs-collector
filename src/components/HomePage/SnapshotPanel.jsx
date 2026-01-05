@@ -19,7 +19,6 @@ import {
   MetaRow,
   RankBadge,
   RankedItem,
-  Section,
   SectionHeader,
   SectionHint,
   SectionTitle,
@@ -30,7 +29,9 @@ import {
   StatValue,
   SummaryGrid,
   TotalValue,
-  ValueBadge
+  ValueBadge,
+  InsightsSection,
+  SummarySection
 } from './styles'
 
 export default function SnapshotPanel ({
@@ -57,7 +58,7 @@ export default function SnapshotPanel ({
             <MetaBadge>{snapshotDate}</MetaBadge>
           </SnapshotMeta>
 
-          <Section>
+          <SummarySection>
             <SectionHeader>
               <SectionTitle>Summary</SectionTitle>
               <SectionHint>At-a-glance collection health</SectionHint>
@@ -70,9 +71,9 @@ export default function SnapshotPanel ({
                 </StatCard>
               ))}
             </SummaryGrid>
-          </Section>
+          </SummarySection>
 
-          <Section>
+          <InsightsSection>
             <SectionHeader>
               <SectionTitle>Collection Insights</SectionTitle>
               <SectionHint>Leading artists and formats</SectionHint>
@@ -85,7 +86,7 @@ export default function SnapshotPanel ({
                 </InsightCard>
               ))}
             </InsightGrid>
-          </Section>
+          </InsightsSection>
 
           <ListGrid>
             <ListSection>

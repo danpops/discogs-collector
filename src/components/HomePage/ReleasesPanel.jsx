@@ -5,6 +5,7 @@ import { Button } from '../ui'
 import {
   ReleaseListContainer,
   ReleasesContainer,
+  ReleaseItem,
   ViewMoreContainer
 } from './styles'
 
@@ -25,7 +26,7 @@ export default function ReleasesPanel ({
           <GridList
             items={releaseItems}
             getKey={release => release.id}
-            renderItem={item => <Link to={item.href}>{item.label}</Link>}
+            renderItem={item => <ReleaseItem to={item.href}>{item.label}</ReleaseItem>}
           />
         </ReleaseListContainer>
         <ViewMoreContainer>

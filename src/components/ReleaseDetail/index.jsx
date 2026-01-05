@@ -8,6 +8,8 @@ import {
   AlbumGrid,
   AlbumHeading,
   AlbumTitle,
+  AlbumSection,
+  AlbumWideSection,
   RawPayload
 } from './styles'
 import StatsHistoryTable from './StatsHistoryTable'
@@ -40,11 +42,21 @@ export default function ReleaseDetail ({ detail }) {
             <h5>{heading?.year}</h5>
           </AlbumTitle>
         </AlbumHeading>
-        <DefinitionGrid items={detailItems} />
-        <StatsHistoryTable rows={statsHistory} />
-        <TracklistTable title={null} tracklist={tracklist} />
-        {notes && <RawPayload>{notes}</RawPayload>}
-        <div>
+        <AlbumSection>
+          <DefinitionGrid items={detailItems} />
+        </AlbumSection>
+        <AlbumWideSection>
+          <StatsHistoryTable rows={statsHistory} />
+        </AlbumWideSection>
+        <AlbumWideSection>
+          <TracklistTable title={null} tracklist={tracklist} />
+        </AlbumWideSection>
+        {notes ? (
+          <AlbumWideSection>
+            <RawPayload>{notes}</RawPayload>
+          </AlbumWideSection>
+        ) : null}
+        <AlbumWideSection>
           <GridList
             key='formats'
             items={formats}
@@ -63,8 +75,10 @@ export default function ReleaseDetail ({ detail }) {
             getKey={identifier => identifier.id}
             renderItem={identifier => <span>{identifier.text}</span>}
           />
-        </div>
-        <ReleaseImages title={null} images={images} />
+        </AlbumWideSection>
+        <AlbumWideSection>
+          <ReleaseImages title={null} images={images} />
+        </AlbumWideSection>
       </AlbumGrid>
     </GridPanel>
   )

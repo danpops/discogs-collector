@@ -9,19 +9,19 @@ export const buildSummaryItems = snapshot => [
   {
     label: 'Average Record Price',
     value: `$${snapshot.summary?.averageRecordPrice} (${formatDelta(
-      snapshot?.summary?.averageRecordPriceChange?.lastDay.delta
+      snapshot?.summary?.averageRecordPriceChange?.lastDay?.delta
     )})`
   },
   {
     label: 'Median Record Price',
     value: `$${snapshot.summary?.medianRecordPrice} (${formatDelta(
-      snapshot?.summary?.medianRecordPriceChange?.lastDay.delta
+      snapshot?.summary?.medianRecordPriceChange?.lastDay?.delta
     )})`
   },
   {
     label: 'Estimated Floor Value',
     value: `$${snapshot.summary?.estimatedFloorValue} (${formatDelta(
-      snapshot?.summary?.estimatedFloorValueChange?.lastDay.delta
+      snapshot?.summary?.estimatedFloorValueChange?.lastDay?.delta
     )})`
   }
 ]

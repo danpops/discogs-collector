@@ -1,7 +1,7 @@
 import GridPanel from '../GridPanel'
 import DefinitionGrid from '../DefinitionGrid'
 import { Badge, MetaText, ProgressBar, Stack, StatusText, Subheading } from '../ui'
-import { ActionsRow, Divider } from './styles'
+import { ActionsRow, Divider, JobCard } from './styles'
 
 function ActiveJobPanel ({ activeJob, activeJobMeta, jobError }) {
   const {
@@ -29,7 +29,7 @@ function ActiveJobPanel ({ activeJob, activeJobMeta, jobError }) {
       {jobError ? <StatusText>Error: {jobError}</StatusText> : null}
 
       {activeJob ? (
-        <Stack $gap='0.5rem'>
+        <JobCard>
           <ActionsRow>
             <Badge $status={activeStatus}>{activeStatus}</Badge>
             <MetaText>Created: {createdAt}</MetaText>
@@ -55,13 +55,13 @@ function ActiveJobPanel ({ activeJob, activeJobMeta, jobError }) {
               <MetaText>Percent: {computedPercent}%</MetaText>
             </Stack>
           )}
-          {summaryItems.length && (
+          {summaryItems.length ? (
             <>
               <Divider />
               <Subheading>Summary</Subheading>
               <DefinitionGrid items={summaryItems} />
             </>
-          )}
+          ) : null}
 
           {errorMessage && (
             <StatusText>
@@ -69,7 +69,7 @@ function ActiveJobPanel ({ activeJob, activeJobMeta, jobError }) {
               {errorStack ? ` (${errorStack})` : ''}
             </StatusText>
           )}
-        </Stack>
+        </JobCard>
       ) : (
         <StatusText>
           No active refresh. Start a job to see progress here.
